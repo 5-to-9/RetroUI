@@ -1,0 +1,89 @@
+{
+  "notice": "Reference-only visual evidence. Never package, redistribute, or use as shipping artwork.",
+  "sources": [
+    {
+      "file": "Apple/navigation-bar-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/navigation_bar_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Bars.html",
+      "role": "navigation chrome"
+    },
+    {
+      "file": "Apple/tab-bar-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/tab_bar_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Bars.html",
+      "role": "tab-bar chrome"
+    },
+    {
+      "file": "Apple/bordered-bar-buttons-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/bordered_bar_buttons_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Bars.html",
+      "role": "bar button construction"
+    },
+    {
+      "file": "Apple/grouped-table-settings-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/grouped_table_settings_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/ContentViews.html",
+      "role": "grouped list/card construction"
+    },
+    {
+      "file": "Apple/rounded-button-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/rounded_rect_button_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Controls.html",
+      "role": "button construction"
+    },
+    {
+      "file": "Apple/segmented-control-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/segmented_control_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Controls.html",
+      "role": "segmented control"
+    },
+    {
+      "file": "Apple/slider-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/slider_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Controls.html",
+      "role": "slider"
+    },
+    {
+      "file": "Apple/switch-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/switch_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Controls.html",
+      "role": "switch"
+    },
+    {
+      "file": "Apple/progress-view-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/progress_view_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Controls.html",
+      "role": "progress view"
+    },
+    {
+      "file": "Apple/text-fields-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/text_fields_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Controls.html",
+      "role": "text field"
+    },
+    {
+      "file": "Apple/alert-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/alert_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/TempViews.html",
+      "role": "alert"
+    },
+    {
+      "file": "Apple/action-sheet-ios6.png",
+      "url": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/Art/action_sheet_6_2x.png",
+      "sourcePage": "https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/TransitionGuide/TempViews.html",
+      "role": "action sheet"
+    },
+    {
+      "file": "MartinNobel/ios6-settings.png",
+      "url": "https://images.squarespace-cdn.com/content/v1/5f20aaf33032ac44872d541c/86f16ef1-7df9-4866-ae0b-53f10d264dd1/IMG_0051.PNG",
+      "sourcePage": "https://www.martinnobel.com/techresearch/ios-6-screenshots",
+      "role": "whole-screen system composition"
+    },
+    {
+      "file": "MartinNobel/ios6-music-player.png",
+      "url": "https://images.squarespace-cdn.com/content/v1/5f20aaf33032ac44872d541c/48ecdb83-eaec-4df3-93a0-4095cff77185/IMG_0061.PNG",
+      "sourcePage": "https://www.martinnobel.com/techresearch/ios-6-screenshots",
+      "role": "future product composition only"
+    }
+  ]
+}

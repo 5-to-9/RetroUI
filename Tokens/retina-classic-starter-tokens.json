@@ -1,0 +1,414 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "name": "Retina Classic",
+  "version": "1.0.0",
+  "status": "starter-calibration",
+  "description": "Starter design tokens for an iOS 6 system-inspired interface with restrained iOS 4–5 tactile depth. Values are calibration points, not definitive historical specifications.",
+  "influence": {
+    "ios6System": 0.75,
+    "ios4To5Tactile": 0.2,
+    "modernSimplification": 0.05
+  },
+  "units": {
+    "length": "pt",
+    "duration": "ms",
+    "angle": "deg",
+    "color": "sRGB hex"
+  },
+  "color": {
+    "chrome": {
+      "navigationTop": "#A9BDD2",
+      "navigationUpperMid": "#819DBB",
+      "navigationLowerMid": "#58799C",
+      "navigationBottom": "#3F6286",
+      "navigationStroke": "#263F5B",
+      "navigationInnerHighlight": "#DCE7F1",
+      "toolbarTop": "#78879A",
+      "toolbarBottom": "#2F3946",
+      "toolbarStroke": "#1A2028"
+    },
+    "background": {
+      "canvas": "#D5D9DF",
+      "linenLight": "#E0E3E8",
+      "linenDark": "#CDD2D9",
+      "groupedCard": "#FFFFFF",
+      "groupedCardPressed": "#D8E5F2",
+      "groupedCardSelected": "#C8DAEC",
+      "overlay": "#00000099"
+    },
+    "text": {
+      "primary": "#1C1C1E",
+      "secondary": "#555B63",
+      "tertiary": "#737A84",
+      "inverse": "#FFFFFF",
+      "navigationShadow": "#243D57",
+      "link": "#315E91",
+      "destructive": "#A51F1F",
+      "disabled": "#7B8189"
+    },
+    "border": {
+      "groupedOuter": "#7B8490",
+      "groupedInner": "#FFFFFFCC",
+      "separator": "#C7CBD0",
+      "controlDark": "#3C4652",
+      "controlLight": "#FFFFFFB3",
+      "focus": "#F4C84B"
+    },
+    "accent": {
+      "blueTop": "#8DB5DD",
+      "blueBottom": "#3D6E9E",
+      "bluePressedTop": "#3A648E",
+      "bluePressedBottom": "#6F96BC",
+      "greenTop": "#8FD25F",
+      "greenBottom": "#3A8D28",
+      "greenStroke": "#2E641F",
+      "redTop": "#D86B69",
+      "redBottom": "#9B2929",
+      "redStroke": "#702020"
+    },
+    "tabBar": {
+      "top": "#5C6570",
+      "mid": "#252B33",
+      "bottom": "#101318",
+      "selectedWell": "#00000073",
+      "icon": "#D7DBE0",
+      "iconSelected": "#78B6EA",
+      "label": "#E8EBEE",
+      "labelSelected": "#FFFFFF"
+    }
+  },
+  "gradient": {
+    "navigation": {
+      "angle": 90,
+      "stops": [
+        { "location": 0.0, "color": "{color.chrome.navigationTop}" },
+        { "location": 0.46, "color": "{color.chrome.navigationUpperMid}" },
+        { "location": 0.54, "color": "{color.chrome.navigationLowerMid}" },
+        { "location": 1.0, "color": "{color.chrome.navigationBottom}" }
+      ]
+    },
+    "blueButton": {
+      "angle": 90,
+      "stops": [
+        { "location": 0.0, "color": "#B8CFE5" },
+        { "location": 0.48, "color": "{color.accent.blueTop}" },
+        { "location": 0.52, "color": "#5A86B2" },
+        { "location": 1.0, "color": "{color.accent.blueBottom}" }
+      ]
+    },
+    "blueButtonPressed": {
+      "angle": 90,
+      "stops": [
+        { "location": 0.0, "color": "{color.accent.bluePressedTop}" },
+        { "location": 1.0, "color": "{color.accent.bluePressedBottom}" }
+      ]
+    },
+    "greenToggle": {
+      "angle": 90,
+      "stops": [
+        { "location": 0.0, "color": "#B8E493" },
+        { "location": 0.48, "color": "{color.accent.greenTop}" },
+        { "location": 0.52, "color": "#68B943" },
+        { "location": 1.0, "color": "{color.accent.greenBottom}" }
+      ]
+    },
+    "tabBar": {
+      "angle": 90,
+      "stops": [
+        { "location": 0.0, "color": "{color.tabBar.top}" },
+        { "location": 0.18, "color": "{color.tabBar.mid}" },
+        { "location": 1.0, "color": "{color.tabBar.bottom}" }
+      ]
+    },
+    "metalThumb": {
+      "angle": 90,
+      "stops": [
+        { "location": 0.0, "color": "#FFFFFF" },
+        { "location": 0.45, "color": "#E9EBED" },
+        { "location": 0.55, "color": "#C5C8CC" },
+        { "location": 1.0, "color": "#F5F6F7" }
+      ]
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "system": "system",
+      "roundedFallback": "system-rounded"
+    },
+    "navigationTitle": {
+      "size": 20,
+      "weight": "semibold",
+      "lineHeight": 24,
+      "color": "{color.text.inverse}",
+      "shadow": "{shadow.textEmbossedDark}"
+    },
+    "sectionHeader": {
+      "size": 13,
+      "weight": "semibold",
+      "lineHeight": 17,
+      "letterSpacing": 0.15,
+      "color": "{color.text.secondary}",
+      "textTransform": "none"
+    },
+    "rowTitle": {
+      "size": 17,
+      "weight": "regular",
+      "lineHeight": 22,
+      "color": "{color.text.primary}"
+    },
+    "rowValue": {
+      "size": 16,
+      "weight": "regular",
+      "lineHeight": 21,
+      "color": "{color.text.secondary}"
+    },
+    "buttonLabel": {
+      "size": 15,
+      "weight": "semibold",
+      "lineHeight": 19,
+      "color": "{color.text.inverse}"
+    },
+    "caption": {
+      "size": 12,
+      "weight": "regular",
+      "lineHeight": 16,
+      "color": "{color.text.secondary}"
+    },
+    "dynamicType": {
+      "enabled": true,
+      "minimumScaleFactor": 0.75,
+      "preferWrapAtAccessibilitySizes": true
+    }
+  },
+  "spacing": {
+    "hairline": 0.5,
+    "xxs": 2,
+    "xs": 4,
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 20,
+    "xxl": 24,
+    "screenHorizontal": 10,
+    "groupGap": 18,
+    "rowHorizontal": 12,
+    "rowVertical": 9,
+    "iconToLabel": 10
+  },
+  "radius": {
+    "xs": 3,
+    "sm": 5,
+    "md": 8,
+    "groupedCard": 10,
+    "button": 6,
+    "barButton": 5,
+    "searchField": 8,
+    "alert": 10,
+    "pill": 999
+  },
+  "border": {
+    "hairline": 0.5,
+    "standard": 1,
+    "emphasized": 1.5,
+    "groupedCard": {
+      "width": 1,
+      "color": "{color.border.groupedOuter}"
+    },
+    "button": {
+      "width": 1,
+      "color": "{color.border.controlDark}"
+    },
+    "focus": {
+      "width": 2,
+      "color": "{color.border.focus}"
+    }
+  },
+  "shadow": {
+    "textEmbossedDark": {
+      "color": "#20384FCC",
+      "x": 0,
+      "y": -1,
+      "blur": 0
+    },
+    "textEmbossedLight": {
+      "color": "#FFFFFFCC",
+      "x": 0,
+      "y": 1,
+      "blur": 0
+    },
+    "groupedCard": {
+      "color": "#00000026",
+      "x": 0,
+      "y": 1,
+      "blur": 2,
+      "spread": 0
+    },
+    "raisedControl": {
+      "color": "#00000059",
+      "x": 0,
+      "y": 1,
+      "blur": 2,
+      "spread": 0
+    },
+    "insetTrack": {
+      "color": "#00000080",
+      "x": 0,
+      "y": 1,
+      "blur": 2,
+      "spread": 0,
+      "inset": true
+    },
+    "topInnerHighlight": {
+      "color": "#FFFFFFB3",
+      "x": 0,
+      "y": 1,
+      "blur": 0,
+      "spread": 0,
+      "inset": true
+    }
+  },
+  "texture": {
+    "linen": {
+      "type": "procedural-tile",
+      "tileWidth": 4,
+      "tileHeight": 4,
+      "foreground": "{color.background.linenDark}",
+      "background": "{color.background.linenLight}",
+      "opacity": 0.45,
+      "seed": 6,
+      "maximumLuminanceDelta": 0.08
+    },
+    "noise": {
+      "type": "procedural-noise",
+      "opacity": 0.025,
+      "seed": 6,
+      "monochrome": true
+    }
+  },
+  "size": {
+    "minimumHitTarget": 44,
+    "navigationBarVisualHeight": 44,
+    "toolbarVisualHeight": 44,
+    "tabBarVisualHeight": 49,
+    "groupedRowMinimumHeight": 44,
+    "buttonMinimumHeight": 32,
+    "barButtonMinimumHeight": 30,
+    "iconWell": 29,
+    "disclosureWidth": 8,
+    "toggleWidth": 79,
+    "toggleHeight": 27,
+    "sliderTrackHeight": 9,
+    "sliderThumb": 28,
+    "progressTrackHeight": 9,
+    "searchFieldHeight": 32,
+    "alertMaximumWidth": 286
+  },
+  "state": {
+    "normal": {
+      "opacity": 1,
+      "brightness": 0,
+      "verticalOffset": 0
+    },
+    "pressed": {
+      "opacity": 1,
+      "brightness": -0.06,
+      "verticalOffset": 1,
+      "invertHighlightDirection": true
+    },
+    "selected": {
+      "opacity": 1,
+      "brightness": -0.03,
+      "useInsetTreatment": true
+    },
+    "disabled": {
+      "opacity": 0.55,
+      "saturation": 0.55,
+      "minimumTextContrast": 3.0
+    },
+    "focused": {
+      "outline": "{border.focus}",
+      "outlineOffset": 2
+    }
+  },
+  "motion": {
+    "duration": {
+      "instant": 0,
+      "fast": 100,
+      "standard": 180,
+      "slow": 280
+    },
+    "curve": {
+      "press": [0.2, 0.8, 0.2, 1.0],
+      "standard": [0.4, 0.0, 0.2, 1.0]
+    },
+    "reduceMotion": {
+      "durationScale": 0,
+      "preserveStateCrossfade": true,
+      "disableParallax": true,
+      "disableShimmer": true
+    }
+  },
+  "accessibility": {
+    "minimumHitTarget": 44,
+    "minimumBodyTextContrast": 4.5,
+    "minimumLargeTextContrast": 3.0,
+    "supportsDynamicType": true,
+    "supportsRightToLeft": true,
+    "supportsVoiceOver": true,
+    "supportsKeyboardFocus": true,
+    "supportsPointer": true,
+    "supportsReduceMotion": true,
+    "supportsIncreasedContrast": true,
+    "increasedContrast": {
+      "borderWidthMultiplier": 1.5,
+      "textureOpacityMultiplier": 0.6,
+      "shadowOpacityMultiplier": 0.75,
+      "minimumBodyTextContrast": 7.0
+    }
+  },
+  "component": {
+    "navigationBar": {
+      "background": "{gradient.navigation}",
+      "stroke": "{color.chrome.navigationStroke}",
+      "innerHighlight": "{color.chrome.navigationInnerHighlight}",
+      "title": "{typography.navigationTitle}"
+    },
+    "groupedCard": {
+      "background": "{color.background.groupedCard}",
+      "pressedBackground": "{color.background.groupedCardPressed}",
+      "radius": "{radius.groupedCard}",
+      "border": "{border.groupedCard}",
+      "shadow": "{shadow.groupedCard}",
+      "separator": "{color.border.separator}"
+    },
+    "glossyButton": {
+      "background": "{gradient.blueButton}",
+      "pressedBackground": "{gradient.blueButtonPressed}",
+      "radius": "{radius.button}",
+      "border": "{border.button}",
+      "label": "{typography.buttonLabel}",
+      "shadow": "{shadow.raisedControl}"
+    },
+    "tabBar": {
+      "background": "{gradient.tabBar}",
+      "selectedWell": "{color.tabBar.selectedWell}",
+      "icon": "{color.tabBar.icon}",
+      "iconSelected": "{color.tabBar.iconSelected}"
+    },
+    "toggle": {
+      "onBackground": "{gradient.greenToggle}",
+      "onStroke": "{color.accent.greenStroke}",
+      "offBackground": "#B7BBC0",
+      "offStroke": "#6C737B",
+      "thumb": "{gradient.metalThumb}"
+    }
+  },
+  "implementationNotes": [
+    "Resolve token references centrally before passing values to SwiftUI views.",
+    "Scale typography with platform text styles rather than freezing the listed point sizes.",
+    "Treat classic visual heights as preferred values; safe areas and accessibility content may expand containers.",
+    "Align hairlines to the physical pixel grid at the active display scale.",
+    "Use original or procedural artwork only; do not ship Apple-extracted assets.",
+    "Calibrate all values through matched screenshot review before declaring visual fidelity."
+  ]
+}

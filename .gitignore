@@ -1,0 +1,7 @@
+# Local Xcode and Swift build products
+.DS_Store
+.build/
+DerivedData/
+
+# Never add an extracted Apple SDK/firmware asset dump.
+ExtractedAppleAssets/
