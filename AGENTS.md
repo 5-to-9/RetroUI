@@ -74,13 +74,15 @@ xcodebuild test -workspace RetroUI/RetroUI.xcworkspace -scheme RetroUIExample \
   - A snapshot that is all one color (or tiny) means the component renders
     nothing in the offscreen capture — e.g. a bare `Rectangle()` over a
     background paints opaque black; render the background view directly.
-  - **Keep the README's "Visual snapshots" section in sync.** It links (plain
-    markdown links, never embedded copies) to a small set of representative
-    fixtures. Whenever you rename, delete, or substantially re-render a fixture
-    that the README references, update those links in the same commit; add a
-    newly committed snapshot to the list when it becomes a better
+  - **Keep the README's "Visual snapshots" section in sync.** It renders a
+    small set of representative fixtures inline in a Light/Dark table via
+    relative-path `<img>` references (never copied or resized copies — the
+    `__Snapshots__` PNGs are the single source of truth). Whenever you rename,
+    delete, or substantially re-render a fixture that the README references,
+    update both the `<img src>` and the `href` on the same row in the same
+    commit; add a newly committed snapshot when it becomes a better
     representative, and drop one that no longer illustrates the current look.
-    Verify every link resolves against `SnapshotTests/__Snapshots__/`.
+    Verify every path resolves against `SnapshotTests/__Snapshots__/`.
 
 ## When adding a component
 

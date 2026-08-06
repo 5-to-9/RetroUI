@@ -5,19 +5,21 @@ A reusable, SwiftUI-first **Retina Classic** design-system project: iOS 6 system
 ## Visual snapshots
 
 The committed snapshot fixtures under `RetroUI/SnapshotTests/__Snapshots__/` are the
-authoritative visual record of the library, captured in both light and dark
-appearances. A few representative examples — the links point at the `.light.png`
-fixtures, each with a matching `*.dark.png`:
+authoritative visual record of the library. Every component is captured in both
+light and dark appearances; the table below renders a few representative fixtures
+in place. Click any image to open the full-size file.
 
-- **[iOS 6 Settings reference](RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.light.png)** — the flagship whole-screen look: blue navigation chrome, linen canvas, grouped cards, glossy icon wells, and a working Airplane Mode switch.
-- **[Music player reference](RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.light.png)** — the dark media treatment with brushed-metal sliders and a scrubbing progress bar.
-- **[RetroScreen scaffold](RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.light.png)** — a composed screen: chrome with an embossed title, arrow back button, and grouped content.
-- **[Grouped card with rows](RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.light.png)** — the grouped-list surface: white card, dark outer stroke, inner highlight, and separators.
-- **[Toggle in its on state](RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.light.png)** — a signature control: glossy blue capsule track and near-full-height thumb.
+| Fixture | Light | Dark |
+| --- | --- | --- |
+| **iOS 6 Settings reference** — the flagship whole-screen look: blue navigation chrome, linen canvas, grouped cards, glossy icon wells | <a href="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.light.png" width="230" alt="Settings reference, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.dark.png" width="230" alt="Settings reference, dark appearance"></a> |
+| **Music player reference** — the dark media treatment with brushed-metal sliders and a scrubbing progress bar | <a href="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.light.png" width="230" alt="Music player reference, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.dark.png" width="230" alt="Music player reference, dark appearance"></a> |
+| **RetroScreen scaffold** — a composed screen: chrome with an embossed title, arrow back button, and grouped content | <a href="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.light.png" width="230" alt="RetroScreen scaffold, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.dark.png" width="230" alt="RetroScreen scaffold, dark appearance"></a> |
+| **Grouped card with rows** — white card, dark outer stroke, inner highlight, separators | <a href="RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.light.png" width="230" alt="Grouped card with rows, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.dark.png" width="230" alt="Grouped card with rows, dark appearance"></a> |
+| **Toggle in its on state** — glossy blue capsule track and near-full-height thumb | <a href="RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.light.png" width="230" alt="Toggle in its on state, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.dark.png" width="230" alt="Toggle in its on state, dark appearance"></a> |
 
-These are plain links to the fixtures, not copies — the single source of truth is
-the `__Snapshots__` directory that the snapshot tests assert against. Keep the list
-in sync with the fixtures (see `AGENTS.md`).
+The images render the actual committed fixtures via relative paths — the
+`__Snapshots__` directory remains the single source of truth that the snapshot
+tests assert against. Keep the table in sync with the fixtures (see `AGENTS.md`).
 
 ## Decisions locked so far
 
