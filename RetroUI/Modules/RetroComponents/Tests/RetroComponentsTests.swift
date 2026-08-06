@@ -1,24 +1,29 @@
-import XCTest
-@testable import RetroComponents
+import Testing
 import SwiftUI
+@testable import RetroComponents
 
-final class RetroComponentsTests: XCTestCase {
-    func testRowAccessoryEquatable() {
-        XCTAssertEqual(RetroListRow.RetroListRowAccessory.disclosure, .disclosure)
-        XCTAssertNotEqual(RetroListRow.RetroListRowAccessory.disclosure, .checkmark)
+@Suite("RetroComponents")
+struct RetroComponentsTests {
+    @Test
+    func `row accessories are equatable`() {
+        #expect(RetroListRow.RetroListRowAccessory.disclosure == .disclosure)
+        #expect(RetroListRow.RetroListRowAccessory.disclosure != .checkmark)
     }
 
-    func testGroupedCardConstructible() {
+    @Test
+    func `grouped card is constructible`() {
         let card = RetroGroupedCard { Text("Hello") }
-        XCTAssertNotNil(card)
+        _ = card
     }
 
-    func testSegmentedControlConstructible() {
+    @Test
+    func `segmented control is constructible`() {
         var selection = "a"
         let control = RetroSegmentedControl(
             selection: Binding(get: { selection }, set: { selection = $0 }),
             options: [("A", "a"), ("B", "b")]
         )
-        XCTAssertNotNil(control)
+        _ = control
+        #expect(selection == "a")
     }
 }

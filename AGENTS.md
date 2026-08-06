@@ -39,9 +39,48 @@ xcodebuild test -workspace RetroUI/RetroUI.xcworkspace -scheme RetroUIExample \
 
 - SwiftUI-first; UIKit wrappers (`RetroUIKit`) only where precise tracking/animation justifies them.
 - No hard-coded visual constants outside `RetroTheme` tokens. Reuse `RetroEffects` primitives (gloss/bevel/inner-shadow/noise/linen).
-- Prefer `#Preview` macros next to every component for the Xcode canvas, plus a live entry in `Example/Sources/ComponentCatalogView.swift`.
-- No third-party dependency without approval. To add one: declare it in `RetroUI/Tuist/Package.swift`, run `tuist install`, and reference it as `.external(name:)`.
+- Every new component ships with a `#Preview` macro next to it, a live entry in the catalog, and tests (see "When adding a component").
+- No third-party dependency without approval. To add one: declare it in `RetroUI/Tuist/Package.swift`, run `tuist install`, and reference it as `.external(name:)`. Approved so far: `SnapshotTesting` (test-only).
 - Deployment target is iOS 18.0; SWIFT_VERSION is 5.0 by default.
+
+## Testing
+
+- Unit and snapshot tests use **Swift Testing** (`@Test`, `#expect`) with backtick
+  function names — e.g. `@Test func `retro toggle flips its value`()`. No
+  `XCTAssert*`, no `@Test("…")` display-name strings (the backtick name is the
+  display name).
+- **UI tests must stay XCTest** — Xcode aliases the `Testing` module to
+  `_Testing_Unavailable` for `.uiTests` targets, so Swift Testing is
+  unsupported in UI test bundles.
+- Snapshot tests use `swift-snapshot-testing` (Point-Free). Renders are compared
+  pixel-perfect against PNGs committed under `SnapshotTests/__Snapshots__/`.
+  - A new snapshot auto-records on first run and fails; re-run to verify. Force
+    re-record by passing `record: .all` to `assertRetroSnapshot`.
+  - Prefer automatic (`sizeThatFits`) sizing; pass `width`/`height` only for
+    cards, chrome bars, canvas backgrounds, and accessibility-size composites.
+  - Cover device layouts where they change rendering: `SnapshotTests/DeviceSnapshots.swift`
+    snapshots chrome, linen, and cards at iPhone-landscape and iPad-landscape widths.
+  - A snapshot that is all one color (or tiny) means the component renders
+    nothing in the offscreen capture — e.g. a bare `Rectangle()` over a
+    background paints opaque black; render the background view directly.
+
+## When adding a component
+
+A component is not done until it has coverage in all three layers:
+
+1. **Snapshot test** — add to the matching suite in `RetroUI/SnapshotTests/`
+   (or a new suite). Cover its states (normal/pressed/selected/disabled/on/off),
+   and a landscape/iPad width if it renders full-bleed. Record, then re-run to
+   verify; add the PNG to the commit.
+2. **UI test** — if the component is interactive (toggles, sliders, segmented
+   control, rows with actions), exercise it in `Example/UITests/RetroUIExampleUITests.swift`
+   (XCTest) by navigating into the relevant gallery and asserting the bound
+   state changes.
+3. **Catalog entry + preview** — add it to the relevant gallery in
+   `Example/Sources/` and give it a `#Preview` in the library.
+
+Run `mise exec -- tuist generate --no-open` after adding any new source file,
+then the full `xcodebuild test ...` suite before finishing.
 
 ## Build troubleshooting
 

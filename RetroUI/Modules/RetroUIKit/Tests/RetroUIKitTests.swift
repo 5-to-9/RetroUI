@@ -1,17 +1,22 @@
-import XCTest
-@testable import RetroUIKit
+import Testing
 import SwiftUI
+@testable import RetroUIKit
 
-final class RetroUIKitTests: XCTestCase {
-    func testSwitchControlWrapsBinding() {
+@Suite("RetroUIKit")
+struct RetroUIKitTests {
+    @Test
+    func `switch control wraps a binding`() {
         var isOn = true
         let control = RetroSwitchControl(isOn: Binding(get: { isOn }, set: { isOn = $0 }))
-        XCTAssertNotNil(control)
+        _ = control
+        #expect(isOn)
     }
 
-    func testSliderControlWrapsBinding() {
+    @Test
+    func `slider control wraps a binding`() {
         var value: Double = 0.5
         let control = RetroSliderControl(value: Binding(get: { value }, set: { value = $0 }), in: 0...10)
-        XCTAssertNotNil(control)
+        _ = control
+        #expect(value == 0.5)
     }
 }

@@ -82,6 +82,24 @@ let project = Project(
         libraryTestTarget(name: "RetroUIKit", dependencies: [.target(name: "RetroUIKit")]),
 
         .target(
+            name: "RetroUISnapshotTests",
+            destinations: .iOS,
+            product: .unitTests,
+            bundleId: "com.sawtschuk.retroui.snapshotstests",
+            deploymentTargets: minimumDeploymentTarget,
+            infoPlist: .default,
+            sources: ["SnapshotTests/**"],
+            dependencies: [
+                .target(name: "RetroTheme"),
+                .target(name: "RetroEffects"),
+                .target(name: "RetroStyles"),
+                .target(name: "RetroComponents"),
+                .external(name: "SnapshotTesting"),
+            ],
+            settings: settings()
+        ),
+
+        .target(
             name: "RetroUIExample",
             destinations: .iOS,
             product: .app,
@@ -143,6 +161,7 @@ let project = Project(
                     "RetroStylesTests",
                     "RetroComponentsTests",
                     "RetroUIKitTests",
+                    "RetroUISnapshotTests",
                     "RetroUIExampleUITests",
                 ],
                 configuration: .debug

@@ -1,24 +1,28 @@
-import XCTest
+import Testing
 @testable import RetroTheme
 
-final class RetroThemeTests: XCTestCase {
-    func testRetinaClassicThemeProvidesTokens() {
+@Suite("RetroTheme")
+struct RetroThemeTests {
+    @Test
+    func `exposes the Retina Classic calibration tokens`() {
         let theme = RetroTheme.retinaClassic
-        XCTAssertEqual(theme.metrics.size.minimumHitTarget, 44)
-        XCTAssertEqual(theme.metrics.size.navigationBarVisualHeight, 44)
-        XCTAssertEqual(theme.metrics.spacing.rowHorizontal, 12)
-        XCTAssertEqual(theme.metrics.radius.groupedCard, 10)
-        XCTAssertNotNil(theme.colors.chrome.navigationTop)
-        XCTAssertNotNil(theme.colors.background.groupedCard)
+        #expect(theme.metrics.size.minimumHitTarget == 44)
+        #expect(theme.metrics.size.navigationBarVisualHeight == 44)
+        #expect(theme.metrics.spacing.rowHorizontal == 12)
+        #expect(theme.metrics.radius.groupedCard == 10)
+        #expect(theme.texture.seed == 6)
+        #expect(theme.motion.standardDuration == 0.18)
     }
 
-    func testTypographyReturnsScaledFonts() {
+    @Test
+    func `typography resolves distinct fonts per role`() {
         let typography = RetroTypography.retinaClassic
-        XCTAssertNotNil(typography.font(.navigationTitle))
-        XCTAssertNotNil(typography.font(.buttonLabel, relativeTo: .subheadline))
+        #expect(typography.font(.navigationTitle) != typography.font(.rowTitle))
+        #expect(typography.font(.navigationTitle) != typography.font(.navigationTitle, relativeTo: .caption))
     }
 
-    func testThemeIsEquatable() {
-        XCTAssertEqual(RetroTheme.retinaClassic, RetroTheme.retinaClassic)
+    @Test
+    func `theme equality compares all subsystems`() {
+        #expect(RetroTheme.retinaClassic == RetroTheme.retinaClassic)
     }
 }

@@ -60,8 +60,11 @@ public struct RetroNavigationTitle: View {
 
 public extension View {
     /// Fills the native navigation bar with the Retina Classic blue chrome.
+    /// Visibility is forced: without `.visible`, the background does not paint
+    /// on iOS 26 (default `.automatic` leaves it transparent).
     func retroNavigationBarBackground() -> some View {
         toolbarBackground(RetroNavigationGradient(), for: .navigationBar)
+            .toolbarBackground(.visible, for: .navigationBar)
     }
 
     /// Sets an inline, white, embossed navigation title over blue chrome.

@@ -62,7 +62,15 @@ xcodebuild test -workspace RetroUI/RetroUI.xcworkspace -scheme RetroUIExample \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
-No third-party dependencies are declared yet; add approved packages to `RetroUI/Tuist/Package.swift` and reference them with `.external(name:)`.
+Testing: unit and snapshot tests use **Swift Testing** (`@Test`/`#expect`) with
+backtick function names; UI tests use XCTest (Swift Testing is unavailable in
+`.uiTests` bundles). Snapshot tests use Point-Free's `swift-snapshot-testing`
+against committed PNGs in `RetroUI/SnapshotTests/__Snapshots__/` — new snapshots
+auto-record on first run, then assert on re-run. See `AGENTS.md`.
+
+The only approved third-party dependency is `SnapshotTesting` (test-only);
+declare any new one in `RetroUI/Tuist/Package.swift` and reference it with
+`.external(name:)`.
 
 ### iOS 26 Liquid Glass
 

@@ -2,6 +2,11 @@ import XCTest
 
 /// Functional UI tests for the RetroUIExample catalog. Each test drives a real
 /// control through the accessibility layer and asserts the bound state changes.
+/// Tests that exercise controls first navigate into the matching gallery.
+///
+/// Note: UI test bundles cannot use Swift Testing — Xcode's build system aliases
+/// the Testing module to `_Testing_Unavailable` for `.uiTests` targets — so these
+/// use XCTest while unit and snapshot tests use Swift Testing.
 final class RetroUIExampleUITests: XCTestCase {
     private var app: XCUIApplication!
 
@@ -17,11 +22,10 @@ final class RetroUIExampleUITests: XCTestCase {
 
     // MARK: - Helpers
 
-    /// Scrolls the catalog until `element` is on screen and hittable.
-    /// Waits for the catalog to render before scrolling so early swipes don't
-    /// happen on an empty scroll view.
+    /// Scrolls until `element` is on screen and hittable, waiting for the
+    /// catalog to render first so early swipes don't hit an empty scroll view.
     private func scrollTo(_ element: XCUIElement, maxSwipes: Int = 10) {
-        XCTAssertTrue(app.staticTexts["Controls"].waitForExistence(timeout: 10), "Catalog should render")
+        XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10), "App should render")
         for _ in 0..<maxSwipes {
             if element.exists && element.isHittable {
                 return
@@ -29,6 +33,23 @@ final class RetroUIExampleUITests: XCTestCase {
             app.swipeUp()
         }
         XCTAssertTrue(element.exists, "Element should exist after scrolling")
+    }
+
+    /// Pushes the gallery for a category by tapping its row on the root list.
+    /// The gallery is considered open once its custom Back button appears.
+    private func openGallery(_ title: String) {
+        let row = app.staticTexts[title]
+        XCTAssertTrue(row.waitForExistence(timeout: 10), "Category row \(title) should exist")
+        row.tap()
+        XCTAssertTrue(app.buttons["Back"].waitForExistence(timeout: 5), "Gallery \(title) should push with a Back button")
+    }
+
+    /// Returns to the catalog root by tapping the gallery Back button.
+    private func popToRoot() {
+        let back = app.buttons["Back"].firstMatch
+        XCTAssertTrue(back.exists, "A gallery Back button should be visible")
+        back.tap()
+        XCTAssertTrue(app.staticTexts["Bars & Chrome"].waitForExistence(timeout: 5), "Should return to the catalog root")
     }
 
     /// A toggle row is exposed as a switch (or, in the worst case, a button)
@@ -39,24 +60,36 @@ final class RetroUIExampleUITests: XCTestCase {
         return asSwitch.exists ? asSwitch : app.buttons.matching(predicate).firstMatch
     }
 
-    // MARK: - Catalog loads
+    // MARK: - Navigation
 
     func testCatalogLoads() {
         XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["RetroUI"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Grouped Rows"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Controls"].exists)
+        for row in ["Bars & Chrome", "Grouped Rows", "Buttons", "Controls"] {
+            XCTAssertTrue(app.staticTexts[row].exists, "Missing category \(row)")
+        }
+    }
+
+    func testGalleryPushesAndBackPops() {
+        openGallery("Grouped Rows")
+        XCTAssertTrue(app.staticTexts["Profile"].waitForExistence(timeout: 5), "Rows gallery content should render")
+        popToRoot()
+    }
+
+    func testEachGalleryOpens() {
+        for gallery in ["Bars & Chrome", "Grouped Rows", "Buttons", "Controls"] {
+            openGallery(gallery)
+            XCTAssertTrue(app.navigationBars.firstMatch.exists)
+            popToRoot()
+        }
     }
 
     // MARK: - SwiftUI controls
 
     func testRetroToggleFlipsValue() {
+        openGallery("Controls")
         let toggle = toggleRow(containing: "Airplane Mode")
         scrollTo(toggle)
-        if !toggle.exists {
-            print("=== DEBUG HIERARCHY ===")
-            print(app.debugDescription)
-        }
         let before = toggle.value as? String
         toggle.tap()
         let after = toggle.value as? String
@@ -64,6 +97,7 @@ final class RetroUIExampleUITests: XCTestCase {
     }
 
     func testSegmentedControlMovesSelection() {
+        openGallery("Controls")
         let day = app.buttons["Day"]
         let week = app.buttons["Week"]
         scrollTo(day)
@@ -74,6 +108,7 @@ final class RetroUIExampleUITests: XCTestCase {
     }
 
     func testRetroSliderRespondsToDrag() {
+        openGallery("Controls")
         let slider = app.descendants(matching: .any)["retro.brightness"]
         scrollTo(slider)
         let before = slider.value as? String
@@ -85,13 +120,11 @@ final class RetroUIExampleUITests: XCTestCase {
     }
 
     func testSearchFieldAcceptsText() {
+        openGallery("Controls")
         let field = app.textFields.firstMatch
         scrollTo(field)
         XCTAssertTrue(field.isHittable)
         field.tap()
-        if !field.waitForExistence(timeout: 2) {
-            field.tap()
-        }
         field.typeText("union")
         XCTAssertEqual(field.value as? String, "union")
     }
@@ -99,6 +132,7 @@ final class RetroUIExampleUITests: XCTestCase {
     // MARK: - UIKit wrappers
 
     func testUIKitSwitchWorks() {
+        openGallery("Controls")
         let uiSwitch = app.switches["retro.uiSwitch"]
         scrollTo(uiSwitch)
         let before = uiSwitch.value as? String
@@ -108,6 +142,7 @@ final class RetroUIExampleUITests: XCTestCase {
     }
 
     func testUIKitSliderAdjusts() {
+        openGallery("Controls")
         let slider = app.sliders["retro.uiSlider"]
         scrollTo(slider)
         let before = slider.value as? String
@@ -118,36 +153,37 @@ final class RetroUIExampleUITests: XCTestCase {
 
     // MARK: - Visual evidence
 
-    /// Captures catalog screenshots across sections and control states into the
-    /// xcresult for the matched screenshot-review workflow.
+    /// Captures catalog screenshots across galleries and control states into
+    /// the xcresult for the matched screenshot-review workflow.
     func testCaptureCatalogScreenshots() {
-        let top = app.staticTexts["Grouped Rows"]
-        XCTAssertTrue(top.waitForExistence(timeout: 10))
+        attachScreenshot("00-catalog-root")
+
+        openGallery("Grouped Rows")
         attachScreenshot("01-grouped-rows")
+        popToRoot()
 
-        app.swipeUp()
-        let controls = app.staticTexts["Controls"]
-        scrollTo(controls)
-        attachScreenshot("02-buttons-section")
+        openGallery("Buttons")
+        attachScreenshot("02-buttons")
+        popToRoot()
 
-        app.swipeUp()
+        openGallery("Controls")
         let toggle = toggleRow(containing: "Airplane Mode")
         scrollTo(toggle)
         attachScreenshot("03-controls-default")
-
         toggle.tap()
         attachScreenshot("04-toggle-on")
-
         let week = app.buttons["Week"]
         if week.exists && week.isHittable {
             week.tap()
             attachScreenshot("05-segmented-week")
         }
-
-        app.swipeUp()
         let uiSwitch = app.switches["retro.uiSwitch"]
         scrollTo(uiSwitch)
         attachScreenshot("06-uikit-wrappers")
+        popToRoot()
+
+        openGallery("Bars & Chrome")
+        attachScreenshot("07-bars-chrome")
     }
 
     private func attachScreenshot(_ name: String) {

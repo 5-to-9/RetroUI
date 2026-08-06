@@ -1,31 +1,41 @@
-import XCTest
-@testable import RetroEffects
+import Testing
 import UIKit
+@testable import RetroEffects
 
-final class RetroEffectsTests: XCTestCase {
-    func testNoiseIsDeterministicForSameSeed() {
-        let first = RetroNoise.noiseImage(seed: 6, size: 8)
-        let second = RetroNoise.noiseImage(seed: 6, size: 8)
-        XCTAssertEqual(pixelData(of: first), pixelData(of: second))
+@Suite("RetroEffects")
+struct RetroEffectsTests {
+    @Test
+    func `noise is deterministic for the same seed`() {
+        #expect(
+            pixelData(of: RetroNoise.noiseImage(seed: 6, size: 8))
+                == pixelData(of: RetroNoise.noiseImage(seed: 6, size: 8))
+        )
     }
 
-    func testNoiseVariesAcrossSeeds() {
-        let first = RetroNoise.noiseImage(seed: 6, size: 8)
-        let second = RetroNoise.noiseImage(seed: 7, size: 8)
-        XCTAssertNotEqual(pixelData(of: first), pixelData(of: second))
+    @Test
+    func `noise varies across seeds`() {
+        #expect(
+            pixelData(of: RetroNoise.noiseImage(seed: 6, size: 8))
+                != pixelData(of: RetroNoise.noiseImage(seed: 7, size: 8))
+        )
     }
 
-    func testNoiseImageHasRequestedSize() {
+    @Test
+    func `noise image has the requested size`() {
         let image = RetroNoise.noiseImage(seed: 6, size: 32)
-        XCTAssertEqual(image.size, CGSize(width: 32, height: 32))
+        #expect(image.size == CGSize(width: 32, height: 32))
     }
 
-    func testTiledNoiseFollowsSeedToken() {
-        let first = RetroNoise.tiledNoiseImage(seed: 6)
-        let second = RetroNoise.tiledNoiseImage(seed: 6)
-        let other = RetroNoise.tiledNoiseImage(seed: 7)
-        XCTAssertEqual(pixelData(of: first), pixelData(of: second))
-        XCTAssertNotEqual(pixelData(of: first), pixelData(of: other))
+    @Test
+    func `tiled noise follows the seed token`() {
+        #expect(
+            pixelData(of: RetroNoise.tiledNoiseImage(seed: 6))
+                == pixelData(of: RetroNoise.tiledNoiseImage(seed: 6))
+        )
+        #expect(
+            pixelData(of: RetroNoise.tiledNoiseImage(seed: 6))
+                != pixelData(of: RetroNoise.tiledNoiseImage(seed: 7))
+        )
     }
 
     private func pixelData(of image: UIImage) -> [UInt8] {

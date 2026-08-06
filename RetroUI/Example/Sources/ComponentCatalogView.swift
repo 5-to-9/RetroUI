@@ -1,23 +1,22 @@
 import SwiftUI
 import RetroTheme
 import RetroEffects
-import RetroStyles
 import RetroComponents
-import RetroUIKit
 
-/// Live catalog of every Retina Classic component. This is the development and
-/// testing host for the example app; each component also carries its own
+/// The gallery destinations reachable from the catalog root.
+enum CatalogDestination: Hashable {
+    case bars
+    case rows
+    case buttons
+    case controls
+}
+
+/// Live catalog of every Retina Classic component. The root is a category list;
+/// each row pushes a dedicated gallery so the navigation stack, retro chrome,
+/// and back button are all exercised. Each component also carries its own
 /// `#Preview` in the library for the Xcode canvas.
 public struct ComponentCatalogView: View {
     @Environment(\.retroTheme) private var theme
-
-    @State private var notifications = true
-    @State private var airplaneMode = false
-    @State private var brightness = 0.6
-    @State private var volume = 0.3
-    @State private var selected = "Day"
-    @State private var query = ""
-    @State private var uiVolume = 0.5
 
     public init() {}
 
@@ -25,10 +24,7 @@ public struct ComponentCatalogView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: theme.metrics.spacing.groupGap) {
-                    rowsSection
-                    buttonsSection
-                    controlsSection
-                    searchSection
+                    categoriesSection
                 }
                 .padding(.horizontal, theme.metrics.spacing.screenHorizontal)
                 .padding(.top, theme.metrics.spacing.sm)
@@ -37,117 +33,58 @@ public struct ComponentCatalogView: View {
             .scrollContentBackground(.hidden)
             .retroLinenBackground()
             .retroNavigationBar("RetroUI")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button("Back") {}
-                        .buttonStyle(.retroBack)
-                }
-                ToolbarItem(placement: .topBarTrailing) {
-                    Button {
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .buttonStyle(.retroAdd)
-                    .accessibilityLabel("Add")
+            .navigationDestination(for: CatalogDestination.self) { destination in
+                switch destination {
+                case .bars: BarsGallery()
+                case .rows: RowsGallery()
+                case .buttons: ButtonsGallery()
+                case .controls: ControlsGallery()
                 }
             }
         }
     }
 
-    private var rowsSection: some View {
-        RetroGroupedSection(title: "Grouped Rows") {
-            RetroListRow(title: "General", systemImage: "gear", iconColor: .gray, accessory: .disclosure)
-            RetroSeparator(inset: theme.metrics.spacing.rowHorizontal)
-            RetroListRow(
-                title: "Notifications",
-                value: notifications ? "On" : "Off",
-                systemImage: "bell.fill",
-                iconColor: .red,
-                accessory: .disclosure
-            )
-            RetroSeparator(inset: theme.metrics.spacing.rowHorizontal)
-            RetroListRow(title: "Sound Effects", subtitle: "Polite chirps", accessory: .disclosure)
-            RetroSeparator(inset: theme.metrics.spacing.rowHorizontal)
-            RetroListRow(title: "Allow Cellular Data", accessory: .checkmark, isSelected: true)
-        }
-    }
-
-    private var buttonsSection: some View {
-        RetroGroupedSection(title: "Buttons") {
-            VStack(alignment: .leading, spacing: theme.metrics.spacing.md) {
-                Button {
-                } label: {
-                    Text("Save")
-                        .frame(maxWidth: .infinity)
-                }
-                .buttonStyle(.retro)
-
-                HStack(spacing: theme.metrics.spacing.md) {
-                    Button("Back") {}
-                        .buttonStyle(.retroBack)
-                    Button("Cancel") {}
-                        .buttonStyle(.retroBar)
-                    Button {
-                    } label: {
-                        Label("Delete", systemImage: "trash")
-                    }
-                    .buttonStyle(.retroBarDestructive)
-                    Spacer(minLength: 0)
-                }
-
-                HStack(spacing: theme.metrics.spacing.md) {
-                    Button("Disabled") {}
-                        .buttonStyle(.retro)
-                        .disabled(true)
-                    Button {
-                    } label: {
-                        Image(systemName: "plus")
-                    }
-                    .buttonStyle(.retroAdd)
-                    .accessibilityLabel("Add")
-                }
+    private var categoriesSection: some View {
+        RetroGroupedSection(title: "Components") {
+            NavigationLink(value: CatalogDestination.bars) {
+                RetroListRow(
+                    title: "Bars & Chrome",
+                    subtitle: "Navigation bar, tab bar",
+                    systemImage: "rectangle.topthird.inset.filled",
+                    iconColor: .blue,
+                    accessory: .disclosure
+                )
             }
-            .padding(theme.metrics.spacing.md)
-        }
-    }
-
-    private var controlsSection: some View {
-        RetroGroupedSection(title: "Controls") {
-            VStack(spacing: theme.metrics.spacing.xl) {
-                Toggle("Notifications", isOn: $notifications)
-                    .toggleStyle(.retro)
-                Toggle("Airplane Mode", isOn: $airplaneMode)
-                    .toggleStyle(.retro)
-
-                RetroSegmentedControl(selection: $selected, options: [
-                    ("Day", "Day"),
-                    ("Week", "Week"),
-                    ("Month", "Month"),
-                ])
-
-                RetroSlider(value: $brightness)
-                    .accessibilityIdentifier("retro.brightness")
-                RetroSlider(value: $volume, in: 0...10)
-                    .accessibilityIdentifier("retro.volume")
-
-                HStack(spacing: theme.metrics.spacing.md) {
-                    Label("UIKit", systemImage: "apps.iphone")
-                        .font(theme.typography.font(.caption))
-                        .foregroundStyle(theme.colors.text.secondary)
-                    Spacer(minLength: 0)
-                    RetroSwitchControl(isOn: $notifications)
-                    RetroSliderControl(value: $uiVolume, in: 0...1)
-                        .frame(width: 140)
-                }
+            RetroSeparator(inset: theme.metrics.spacing.rowHorizontal)
+            NavigationLink(value: CatalogDestination.rows) {
+                RetroListRow(
+                    title: "Grouped Rows",
+                    subtitle: "Cards, list rows, icon wells",
+                    systemImage: "square.grid.3x3.fill",
+                    iconColor: .green,
+                    accessory: .disclosure
+                )
             }
-            .padding(theme.metrics.spacing.md)
-        }
-    }
-
-    private var searchSection: some View {
-        RetroGroupedSection(title: "Search") {
-            RetroSearchField(text: $query, prompt: "Stations, routes")
-                .padding(theme.metrics.spacing.md)
+            RetroSeparator(inset: theme.metrics.spacing.rowHorizontal)
+            NavigationLink(value: CatalogDestination.buttons) {
+                RetroListRow(
+                    title: "Buttons",
+                    subtitle: "Glossy, bar, back arrow, add",
+                    systemImage: "cursorarrow.click",
+                    iconColor: .orange,
+                    accessory: .disclosure
+                )
+            }
+            RetroSeparator(inset: theme.metrics.spacing.rowHorizontal)
+            NavigationLink(value: CatalogDestination.controls) {
+                RetroListRow(
+                    title: "Controls",
+                    subtitle: "Toggles, sliders, segmented, search",
+                    systemImage: "slider.horizontal.3",
+                    iconColor: .red,
+                    accessory: .disclosure
+                )
+            }
         }
     }
 }

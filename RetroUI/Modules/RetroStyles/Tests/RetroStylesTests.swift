@@ -1,23 +1,25 @@
-import XCTest
-@testable import RetroStyles
+import Testing
 import SwiftUI
+@testable import RetroStyles
 
-final class RetroStylesTests: XCTestCase {
-    func testRetroButtonStyleExists() {
-        let style = RetroButtonStyle()
-        XCTAssertEqual(String(describing: type(of: style)), "RetroButtonStyle")
+@Suite("RetroStyles")
+struct RetroStylesTests {
+    @Test
+    func `retro button style is constructible`() {
+        #expect(String(describing: type(of: RetroButtonStyle())) == "RetroButtonStyle")
     }
 
-    func testRetroBarButtonStyleVariants() {
-        XCTAssertFalse(RetroBarButtonStyle().destructive)
-        XCTAssertTrue(RetroBarButtonStyle(destructive: true).destructive)
+    @Test
+    func `bar button style exposes a destructive variant`() {
+        #expect(!RetroBarButtonStyle().destructive)
+        #expect(RetroBarButtonStyle(destructive: true).destructive)
     }
 
-    func testRetroSliderClampsFraction() {
-        // RetroSlider is a view; the clamp math lives in the drag gesture.
-        // This guards that the type is constructible with an explicit range.
-        var value: Double = 0.5
+    @Test
+    func `slider is constructible with an explicit range`() {
+        var value: Double = 5
         let slider = RetroSlider(value: Binding(get: { value }, set: { value = $0 }), in: 0...10)
-        XCTAssertNotNil(slider)
+        _ = slider
+        #expect(value == 5)
     }
 }

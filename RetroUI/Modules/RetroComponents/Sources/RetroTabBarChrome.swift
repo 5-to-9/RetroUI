@@ -38,8 +38,61 @@ public struct RetroTabBarChrome: View {
 
 public extension View {
     /// Fills the native tab bar with the Retina Classic dark chrome.
+    ///
+    /// Uses `UITabBarAppearance` because `toolbarBackground(_:for: .tabBar)`
+    /// does not paint on iOS 26 when the Liquid Glass opt-out is active.
     func retroTabBarBackground() -> some View {
-        toolbarBackground(RetroTabBarGradient(), for: .tabBar)
+        background(RetroTabBarAppearanceConfigurator())
+    }
+}
+
+/// Applies the Retina Classic dark chrome to a SwiftUI `TabView`'s tab bar via
+/// `UITabBarAppearance`.
+public struct RetroTabBarAppearanceConfigurator: UIViewControllerRepresentable {
+    @Environment(\.retroTheme) private var theme
+
+    public init() {}
+
+    public func makeUIViewController(context: Context) -> UIViewController {
+        let controller = UIViewController()
+        controller.view.backgroundColor = .clear
+        controller.view.isUserInteractionEnabled = false
+        return controller
+    }
+
+    public func updateUIViewController(_ controller: UIViewController, context: Context) {
+        guard let tabBar = controller.tabBarController?.tabBar else { return }
+        let appearance = UITabBarAppearance()
+        appearance.configureWithOpaqueBackground()
+        appearance.backgroundEffect = nil
+        appearance.backgroundImage = Self.gradientImage(theme: theme)
+        appearance.shadowImage = nil
+        appearance.shadowColor = UIColor(theme.colors.tabBar.top)
+        tabBar.standardAppearance = appearance
+        tabBar.scrollEdgeAppearance = appearance
+    }
+
+    private static func gradientImage(theme: RetroTheme) -> UIImage {
+        let height = theme.metrics.size.tabBarVisualHeight
+        let renderer = UIGraphicsImageRenderer(size: CGSize(width: 1, height: height))
+        return renderer.image { rendererContext in
+            let colors = [
+                theme.colors.tabBar.top,
+                theme.colors.tabBar.mid,
+                theme.colors.tabBar.bottom,
+            ].map { UIColor($0).cgColor } as CFArray
+            let gradient = CGGradient(
+                colorsSpace: CGColorSpaceCreateDeviceRGB(),
+                colors: colors,
+                locations: [0, 0.18, 1]
+            )!
+            rendererContext.cgContext.drawLinearGradient(
+                gradient,
+                start: CGPoint(x: 0, y: 0),
+                end: CGPoint(x: 0, y: height),
+                options: []
+            )
+        }
     }
 }
 

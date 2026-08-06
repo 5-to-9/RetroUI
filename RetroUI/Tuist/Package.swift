@@ -10,8 +10,7 @@ import PackageDescription
 let package = Package(
     name: "RetroUI",
     dependencies: [
-        // No third-party dependency is used without approval.
-        // To add one: declare it here, run `mise exec -- tuist install`,
-        // then reference it in Project.swift with `.external(name:)`.
+        // Approved dependencies only. Reference in Project.swift with `.external(name:)`.
+        .package(url: "https://github.com/pointfreeco/swift-snapshot-testing", from: "1.12.0"),
     ]
 )
