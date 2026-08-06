@@ -2,6 +2,23 @@
 
 A reusable, SwiftUI-first **Retina Classic** design-system project: iOS 6 system UI as the base, with restrained iOS 4–5 tactile depth and modern accessibility/interaction behavior.
 
+## Visual snapshots
+
+The committed snapshot fixtures under `RetroUI/SnapshotTests/__Snapshots__/` are the
+authoritative visual record of the library, captured in both light and dark
+appearances. A few representative examples — the links point at the `.light.png`
+fixtures, each with a matching `*.dark.png`:
+
+- **[iOS 6 Settings reference](RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.light.png)** — the flagship whole-screen look: blue navigation chrome, linen canvas, grouped cards, glossy icon wells, and a working Airplane Mode switch.
+- **[Music player reference](RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.light.png)** — the dark media treatment with brushed-metal sliders and a scrubbing progress bar.
+- **[RetroScreen scaffold](RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.light.png)** — a composed screen: chrome with an embossed title, arrow back button, and grouped content.
+- **[Grouped card with rows](RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.light.png)** — the grouped-list surface: white card, dark outer stroke, inner highlight, and separators.
+- **[Toggle in its on state](RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.light.png)** — a signature control: glossy blue capsule track and near-full-height thumb.
+
+These are plain links to the fixtures, not copies — the single source of truth is
+the `__Snapshots__` directory that the snapshot tests assert against. Keep the list
+in sync with the fixtures (see `AGENTS.md`).
+
 ## Decisions locked so far
 
 - **Scope:** generic theme library; no music, radio, playback, album-art, or product-specific concepts.
