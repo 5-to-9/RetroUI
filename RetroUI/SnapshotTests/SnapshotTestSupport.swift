@@ -4,7 +4,8 @@ import UIKit
 import RetroTheme
 
 /// Renders a SwiftUI component with the default Retina Classic theme and
-/// snapshots it against the stored reference (PNG in `__Snapshots__/`).
+/// snapshots it against the stored reference (PNG in `__Snapshots__/`), in BOTH
+/// light and dark appearances so both are covered automatically.
 ///
 /// Sizing is automatic (`sizeThatFits`) by default so discrete components snap
 /// at their natural size. Pass `width`/`height` only when a component must
@@ -27,8 +28,7 @@ func assertRetroSnapshot<Content: View>(
     testName: String = #function,
     line: UInt = #line
 ) {
-    var traits = UITraitCollection(preferredContentSizeCategory: sizeCategory ?? .large)
-
+    let category = sizeCategory ?? .large
     let layout: SwiftUISnapshotLayout
     if let width, let height {
         layout = .fixed(width: width, height: height)
@@ -36,13 +36,22 @@ func assertRetroSnapshot<Content: View>(
         layout = .sizeThatFits
     }
 
-    assertSnapshot(
-        of: view.retroTheme(.retinaClassic),
-        as: .image(
-            layout: layout,
-            traits: traits
-        ),
-        named: name,
+    let base = view.retroTheme(.retinaClassic)
+    let lightTraits = UITraitCollection(traitsFrom: [
+        UITraitCollection(preferredContentSizeCategory: category),
+        UITraitCollection(userInterfaceStyle: .light),
+    ])
+    let darkTraits = UITraitCollection(traitsFrom: [
+        UITraitCollection(preferredContentSizeCategory: category),
+        UITraitCollection(userInterfaceStyle: .dark),
+    ])
+
+    assertSnapshots(
+        of: base,
+        as: [
+            "light": .image(layout: layout, traits: lightTraits),
+            "dark": .image(layout: layout, traits: darkTraits),
+        ],
         record: record,
         fileID: fileID,
         file: filePath,

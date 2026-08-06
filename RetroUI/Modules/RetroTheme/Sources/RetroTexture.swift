@@ -16,8 +16,8 @@ public struct RetroTexture: Sendable, Equatable {
 
     public static let retinaClassic = RetroTexture(
         noiseOpacity: 0.025,
-        linenTileWidth: 4,
-        linenTileHeight: 4,
+        linenTileWidth: 8,
+        linenTileHeight: 8,
         linenForeground: .init(hex: "#CDD2D9"),
         linenBackground: .init(hex: "#E0E3E8"),
         linenOpacity: 0.30,

@@ -47,26 +47,28 @@ public struct RetroLinenBackground: View {
         return image
     }
 
-    /// Generates a 4×4 tile of vertical woven fibers (dominant) with weaker
-    /// horizontal cross-fibers on transparency, matching the iOS 6 fabric.
+    /// Generates an 8×8 tile of broad vertical woven threads (~6pt wide, ~2pt
+    /// gaps) with weaker horizontal cross-fibers on transparency, matching the
+    /// iOS 6 fabric thread width.
     static func linenTileImage(seed: UInt64) -> UIImage {
-        let size = 4
+        let size = 8
         var rng = SplitMix64(seed: seed)
         var data = [UInt8](repeating: 0, count: size * size * 4)
 
         for y in 0..<size {
             for x in 0..<size {
                 let offset = (y * size + x) * 4
-                var alpha: UInt8 = 0
-                var shade = 200
-                if x % 2 == 0 {
-                    alpha = 105
-                    shade = 190 + Int(rng.next() % 30)
-                } else if y == 1 {
-                    alpha = 40
-                    shade = 200 + Int(rng.next() % 20)
+                let warp = x < 5      // vertical thread (5pt, 3pt gap; period 8pt)
+                let weft = y < 5      // horizontal thread (5pt, 3pt gap; period 8pt)
+                let showWarp: Bool
+                if warp && weft {
+                    showWarp = (x + y) % 2 == 0   // plain-weave over/under
+                } else {
+                    showWarp = warp
                 }
-                if alpha > 0 {
+                if showWarp || weft {
+                    let alpha: UInt8 = 95
+                    let shade = 184 + Int(rng.next() % 30)
                     let premultiplied = UInt8(Int(shade) * Int(alpha) / 255)
                     data[offset + 0] = premultiplied
                     data[offset + 1] = premultiplied

@@ -54,6 +54,9 @@ xcodebuild test -workspace RetroUI/RetroUI.xcworkspace -scheme RetroUIExample \
   unsupported in UI test bundles.
 - Snapshot tests use `swift-snapshot-testing` (Point-Free). Renders are compared
   pixel-perfect against PNGs committed under `SnapshotTests/__Snapshots__/`.
+  - Every snapshot is captured in **both light and dark appearance**
+    (`*.light.png` and `*.dark.png`), because all colors are adaptive
+    (`Color.adaptive(light:dark:)` on every token).
   - A new snapshot auto-records on first run and fails; re-run to verify. Force
     re-record by passing `record: .all` to `assertRetroSnapshot`.
   - Prefer automatic (`sizeThatFits`) sizing; pass `width`/`height` only for

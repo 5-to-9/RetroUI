@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// `sRGB` hex helper used to load starter calibration colors from
 /// `Tokens/retina-classic-starter-tokens.json`.
@@ -24,5 +25,15 @@ public extension Color {
             blue: Double(b) / 255,
             opacity: Double(a) / 255
         )
+    }
+
+    /// A color that resolves to a light or dark `sRGB` hex value depending on
+    /// the current trait collection, so one theme adapts to the appearance
+    /// automatically (SwiftUI previews, system dark mode, etc.).
+    static func adaptive(light: String, dark: String) -> Color {
+        Color(uiColor: UIColor { traits in
+            let hex = traits.userInterfaceStyle == .dark ? dark : light
+            return UIColor(Color(hex: hex))
+        })
     }
 }

@@ -118,6 +118,114 @@
       "thumbBottom": "#FFFFFF",
       "thumbRim": "#737373",
       "offLabel": "#777777"
+    },
+    "dark": {
+      "Chrome": {
+        "navigationTop": "39485B",
+        "navigationUpperMid": "2D3B4E",
+        "navigationLowerMid": "243241",
+        "navigationBottom": "1B2634",
+        "navigationStroke": "0D1520",
+        "navigationInnerHighlight": "384450",
+        "toolbarTop": "394047",
+        "toolbarBottom": "191C21",
+        "toolbarStroke": "0B0D11"
+      },
+      "Background": {
+        "canvas": "292B2F",
+        "linenLight": "30343A",
+        "linenDark": "23262B",
+        "groupedCard": "2C2E33",
+        "groupedCardPressed": "3A3F48",
+        "groupedCardSelected": "3E4654",
+        "overlay": "000000B3"
+      },
+      "Text": {
+        "primary": "FFFFFF",
+        "secondary": "C7CBD1",
+        "tertiary": "A1A6AD",
+        "inverse": "FFFFFF",
+        "navigationShadow": "00000099",
+        "link": "6FB1E8",
+        "destructive": "FF6B6B",
+        "disabled": "6E737A"
+      },
+      "Border": {
+        "groupedOuter": "3D434A",
+        "groupedInner": "FFFFFF22",
+        "separator": "3A3E44",
+        "controlDark": "171B20",
+        "controlLight": "FFFFFF2E",
+        "focus": "F4C84B"
+      },
+      "Accent": {
+        "blueTop": "7FA6D0",
+        "blueMid": "5A86B2",
+        "blueBottom": "2F5A84",
+        "blueHighlight": "A9C6E2",
+        "bluePressedTop": "2C4E72",
+        "bluePressedBottom": "6287AD",
+        "redTop": "D86B69",
+        "redBottom": "8A2424",
+        "redStroke": "5F1B1B"
+      },
+      "Toggle": {
+        "onStopTop": "3B9DE8",
+        "onStopUpperMid": "4FA9ED",
+        "onStopLowerMid": "6CB8F2",
+        "onStopBottom": "A0D2F8",
+        "onStroke": "2E7BB5",
+        "offTop": "3A3D42",
+        "offMid": "42454A",
+        "offBottom": "4A4E54",
+        "offStroke": "55595F",
+        "thumbTop": "B9BCBF",
+        "thumbUpperMid": "C7C9CC",
+        "thumbBottom": "E8E8EA",
+        "thumbRim": "55595F",
+        "offLabel": "A1A6AD"
+      },
+      "Metal": {
+        "thumbTop": "E8E8EA",
+        "thumbUpperMid": "C7C9CC",
+        "thumbLowerMid": "A9ABB0",
+        "thumbBottom": "D8D9DB",
+        "trackTop": "3A3D42",
+        "trackBottom": "2E3135",
+        "trackStroke": "55595F",
+        "segmentTop": "3A3E44",
+        "segmentBottom": "2E3237",
+        "segmentSelectedTop": "4A545E",
+        "segmentSelectedBottom": "333B44",
+        "glossTop": "FFFFFF",
+        "glossBottom": "9A9EA3",
+        "bezel": "6B7075"
+      },
+      "Form": {
+        "fieldTop": "3A3D42",
+        "fieldBottom": "2E3135",
+        "progressFillTop": "D0D3D6",
+        "progressFillBottom": "9A9EA3",
+        "alertPanelTop": "12213C",
+        "alertPanelBottom": "0C162B",
+        "alertButtonTop": "8A9FB8",
+        "alertButtonBottom": "435D77",
+        "sheetPanelTop": "3A3E44",
+        "sheetPanelBottom": "2E3237",
+        "sheetCharcoalTop": "3A414A",
+        "sheetCharcoalBottom": "1E232A",
+        "badgeFill": "5C6B86"
+      },
+      "TabBar": {
+        "top": "4A515A",
+        "mid": "1B1F25",
+        "bottom": "0B0D10",
+        "selectedWell": "00000080",
+        "icon": "B9BEC5",
+        "iconSelected": "78B6EA",
+        "label": "C9CED5",
+        "labelSelected": "FFFFFF"
+      }
     }
   },
   "gradient": {
@@ -376,8 +484,8 @@
   "texture": {
     "linen": {
       "type": "procedural-tile",
-      "tileWidth": 4,
-      "tileHeight": 4,
+      "tileWidth": 8,
+      "tileHeight": 8,
       "foreground": "{color.background.linenDark}",
       "background": "{color.background.linenLight}",
       "opacity": 0.3,

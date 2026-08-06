@@ -57,15 +57,15 @@ public extension RetroColors {
         public var toolbarStroke: Color
 
         public static let retinaClassic = Chrome(
-            navigationTop: .init(hex: "#A9BDD2"),
-            navigationUpperMid: .init(hex: "#819DBB"),
-            navigationLowerMid: .init(hex: "#58799C"),
-            navigationBottom: .init(hex: "#3F6286"),
-            navigationStroke: .init(hex: "#263F5B"),
-            navigationInnerHighlight: .init(hex: "#DCE7F1"),
-            toolbarTop: .init(hex: "#78879A"),
-            toolbarBottom: .init(hex: "#2F3946"),
-            toolbarStroke: .init(hex: "#1A2028")
+            navigationTop: .adaptive(light: "#A9BDD2", dark: "#39485B"),
+            navigationUpperMid: .adaptive(light: "#819DBB", dark: "#2D3B4E"),
+            navigationLowerMid: .adaptive(light: "#58799C", dark: "#243241"),
+            navigationBottom: .adaptive(light: "#3F6286", dark: "#1B2634"),
+            navigationStroke: .adaptive(light: "#263F5B", dark: "#0D1520"),
+            navigationInnerHighlight: .adaptive(light: "#DCE7F1", dark: "#384450"),
+            toolbarTop: .adaptive(light: "#78879A", dark: "#394047"),
+            toolbarBottom: .adaptive(light: "#2F3946", dark: "#191C21"),
+            toolbarStroke: .adaptive(light: "#1A2028", dark: "#0B0D11"),
         )
 
         public init(
@@ -95,13 +95,13 @@ public extension RetroColors {
         public var overlay: Color
 
         public static let retinaClassic = Background(
-            canvas: .init(hex: "#D5D9DF"),
-            linenLight: .init(hex: "#E0E3E8"),
-            linenDark: .init(hex: "#CDD2D9"),
-            groupedCard: .init(hex: "#FFFFFF"),
-            groupedCardPressed: .init(hex: "#D8E5F2"),
-            groupedCardSelected: .init(hex: "#C8DAEC"),
-            overlay: .init(hex: "#00000099")
+            canvas: .adaptive(light: "#D5D9DF", dark: "#292B2F"),
+            linenLight: .adaptive(light: "#E0E3E8", dark: "#30343A"),
+            linenDark: .adaptive(light: "#CDD2D9", dark: "#23262B"),
+            groupedCard: .adaptive(light: "#FFFFFF", dark: "#2C2E33"),
+            groupedCardPressed: .adaptive(light: "#D8E5F2", dark: "#3A3F48"),
+            groupedCardSelected: .adaptive(light: "#C8DAEC", dark: "#3E4654"),
+            overlay: .adaptive(light: "#00000099", dark: "#000000B3"),
         )
 
         public init(
@@ -129,14 +129,14 @@ public extension RetroColors {
         public var disabled: Color
 
         public static let retinaClassic = Text(
-            primary: .init(hex: "#1C1C1E"),
-            secondary: .init(hex: "#555B63"),
-            tertiary: .init(hex: "#737A84"),
-            inverse: .init(hex: "#FFFFFF"),
-            navigationShadow: .init(hex: "#243D57"),
-            link: .init(hex: "#315E91"),
-            destructive: .init(hex: "#A51F1F"),
-            disabled: .init(hex: "#7B8189")
+            primary: .adaptive(light: "#1C1C1E", dark: "#FFFFFF"),
+            secondary: .adaptive(light: "#555B63", dark: "#C7CBD1"),
+            tertiary: .adaptive(light: "#737A84", dark: "#A1A6AD"),
+            inverse: .adaptive(light: "#FFFFFF", dark: "#FFFFFF"),
+            navigationShadow: .adaptive(light: "#243D57", dark: "#00000099"),
+            link: .adaptive(light: "#315E91", dark: "#6FB1E8"),
+            destructive: .adaptive(light: "#A51F1F", dark: "#FF6B6B"),
+            disabled: .adaptive(light: "#7B8189", dark: "#6E737A"),
         )
 
         public init(
@@ -163,12 +163,12 @@ public extension RetroColors {
         public var focus: Color
 
         public static let retinaClassic = Border(
-            groupedOuter: .init(hex: "#AEB3BA"),
-            groupedInner: .init(hex: "#FFFFFFCC"),
-            separator: .init(hex: "#C7CBD0"),
-            controlDark: .init(hex: "#3C4652"),
-            controlLight: .init(hex: "#FFFFFFB3"),
-            focus: .init(hex: "#F4C84B")
+            groupedOuter: .adaptive(light: "#AEB3BA", dark: "#3D434A"),
+            groupedInner: .adaptive(light: "#FFFFFFCC", dark: "#FFFFFF22"),
+            separator: .adaptive(light: "#C7CBD0", dark: "#3A3E44"),
+            controlDark: .adaptive(light: "#3C4652", dark: "#171B20"),
+            controlLight: .adaptive(light: "#FFFFFFB3", dark: "#FFFFFF2E"),
+            focus: .adaptive(light: "#F4C84B", dark: "#F4C84B"),
         )
 
         public init(
@@ -196,15 +196,15 @@ public extension RetroColors {
         public var redStroke: Color
 
         public static let retinaClassic = Accent(
-            blueTop: .init(hex: "#8DB5DD"),
-            blueMid: .init(hex: "#5A86B2"),
-            blueBottom: .init(hex: "#3D6E9E"),
-            blueHighlight: .init(hex: "#B8CFE5"),
-            bluePressedTop: .init(hex: "#3A648E"),
-            bluePressedBottom: .init(hex: "#6F96BC"),
-            redTop: .init(hex: "#D86B69"),
-            redBottom: .init(hex: "#9B2929"),
-            redStroke: .init(hex: "#702020")
+            blueTop: .adaptive(light: "#8DB5DD", dark: "#7FA6D0"),
+            blueMid: .adaptive(light: "#5A86B2", dark: "#5A86B2"),
+            blueBottom: .adaptive(light: "#3D6E9E", dark: "#2F5A84"),
+            blueHighlight: .adaptive(light: "#B8CFE5", dark: "#A9C6E2"),
+            bluePressedTop: .adaptive(light: "#3A648E", dark: "#2C4E72"),
+            bluePressedBottom: .adaptive(light: "#6F96BC", dark: "#6287AD"),
+            redTop: .adaptive(light: "#D86B69", dark: "#D86B69"),
+            redBottom: .adaptive(light: "#9B2929", dark: "#8A2424"),
+            redStroke: .adaptive(light: "#702020", dark: "#5F1B1B"),
         )
 
         public init(
@@ -242,20 +242,20 @@ public extension RetroColors {
         public var offLabel: Color
 
         public static let retinaClassic = Toggle(
-            onStopTop: .init(hex: "#0071CF"),
-            onStopUpperMid: .init(hex: "#007FEA"),
-            onStopLowerMid: .init(hex: "#2190EC"),
-            onStopBottom: .init(hex: "#6EB5F3"),
-            onStroke: .init(hex: "#0B5E9D"),
-            offTop: .init(hex: "#EEEEEE"),
-            offMid: .init(hex: "#F9F9F9"),
-            offBottom: .init(hex: "#FFFFFF"),
-            offStroke: .init(hex: "#898989"),
-            thumbTop: .init(hex: "#D0D0D0"),
-            thumbUpperMid: .init(hex: "#E5E5E5"),
-            thumbBottom: .init(hex: "#FFFFFF"),
-            thumbRim: .init(hex: "#737373"),
-            offLabel: .init(hex: "#777777")
+            onStopTop: .adaptive(light: "#0071CF", dark: "#3B9DE8"),
+            onStopUpperMid: .adaptive(light: "#007FEA", dark: "#4FA9ED"),
+            onStopLowerMid: .adaptive(light: "#2190EC", dark: "#6CB8F2"),
+            onStopBottom: .adaptive(light: "#6EB5F3", dark: "#A0D2F8"),
+            onStroke: .adaptive(light: "#0B5E9D", dark: "#2E7BB5"),
+            offTop: .adaptive(light: "#EEEEEE", dark: "#3A3D42"),
+            offMid: .adaptive(light: "#F9F9F9", dark: "#42454A"),
+            offBottom: .adaptive(light: "#FFFFFF", dark: "#4A4E54"),
+            offStroke: .adaptive(light: "#898989", dark: "#55595F"),
+            thumbTop: .adaptive(light: "#D0D0D0", dark: "#B9BCBF"),
+            thumbUpperMid: .adaptive(light: "#E5E5E5", dark: "#C7C9CC"),
+            thumbBottom: .adaptive(light: "#FFFFFF", dark: "#E8E8EA"),
+            thumbRim: .adaptive(light: "#737373", dark: "#55595F"),
+            offLabel: .adaptive(light: "#777777", dark: "#A1A6AD"),
         )
 
         public init(
@@ -300,30 +300,30 @@ public extension RetroColors {
         public var bezel: Color
 
         public static let retinaClassic = Metal(
-            thumbTop: .init(hex: "#FFFFFF"),
-            thumbUpperMid: .init(hex: "#E9EBED"),
-            thumbLowerMid: .init(hex: "#C5C8CC"),
-            thumbBottom: .init(hex: "#F5F6F7"),
-            trackTop: .init(hex: "#FAFAFA"),
-            trackBottom: .init(hex: "#D7D7D7"),
-            trackStroke: .init(hex: "#9A9A9A"),
-            segmentTop: .init(hex: "#D3D6DA"),
-            segmentBottom: .init(hex: "#C7CBCF"),
-            segmentSelectedTop: .init(hex: "#2A3440"),
-            segmentSelectedBottom: .init(hex: "#161E26"),
-            glossTop: .init(hex: "#FFFFFF"),
-            glossBottom: .init(hex: "#D8D8D8"),
-            bezel: .init(hex: "#53575B")
+            thumbTop: .adaptive(light: "#FFFFFF", dark: "#E8E8EA"),
+            thumbUpperMid: .adaptive(light: "#E9EBED", dark: "#C7C9CC"),
+            thumbLowerMid: .adaptive(light: "#C5C8CC", dark: "#A9ABB0"),
+            thumbBottom: .adaptive(light: "#F5F6F7", dark: "#D8D9DB"),
+            trackTop: .adaptive(light: "#FAFAFA", dark: "#3A3D42"),
+            trackBottom: .adaptive(light: "#D7D7D7", dark: "#2E3135"),
+            trackStroke: .adaptive(light: "#9A9A9A", dark: "#55595F"),
+            segmentTop: .adaptive(light: "#D3D6DA", dark: "#3A3E44"),
+            segmentBottom: .adaptive(light: "#C7CBCF", dark: "#2E3237"),
+            segmentSelectedTop: .adaptive(light: "#2A3440", dark: "#4A545E"),
+            segmentSelectedBottom: .adaptive(light: "#161E26", dark: "#333B44"),
+            glossTop: .adaptive(light: "#FFFFFF", dark: "#FFFFFF"),
+            glossBottom: .adaptive(light: "#D8D8D8", dark: "#9A9EA3"),
+            bezel: .adaptive(light: "#53575B", dark: "#6B7075"),
         )
 
         public init(
             thumbTop: Color, thumbUpperMid: Color, thumbLowerMid: Color, thumbBottom: Color, trackTop: Color,
             trackBottom: Color, trackStroke: Color, segmentTop: Color, segmentBottom: Color,
-            segmentSelectedTop: Color = .init(hex: "#2A3440"),
-            segmentSelectedBottom: Color = .init(hex: "#161E26"),
-            glossTop: Color = .init(hex: "#C4C4C4"),
-            glossBottom: Color = .init(hex: "#555555"),
-            bezel: Color = .init(hex: "#53575B")
+            segmentSelectedTop: Color = .adaptive(light: "#2A3440", dark: "#4A545E"),
+            segmentSelectedBottom: Color = .adaptive(light: "#161E26", dark: "#333B44"),
+            glossTop: Color = .adaptive(light: "#FFFFFF", dark: "#FFFFFF"),
+            glossBottom: Color = .adaptive(light: "#D8D8D8", dark: "#9A9EA3"),
+            bezel: Color = .adaptive(light: "#53575B", dark: "#6B7075")
         ) {
             self.thumbTop = thumbTop
             self.thumbUpperMid = thumbUpperMid
@@ -360,19 +360,19 @@ public extension RetroColors {
         public var badgeFill: Color
 
         public static let retinaClassic = Form(
-            fieldTop: .init(hex: "#FFFFFF"),
-            fieldBottom: .init(hex: "#EDEFF2"),
-            progressFillTop: .init(hex: "#FFFFFF"),
-            progressFillBottom: .init(hex: "#DFE3E7"),
-            alertPanelTop: .init(hex: "#1D355E"),
-            alertPanelBottom: .init(hex: "#12203F"),
-            alertButtonTop: .init(hex: "#AFC3D7"),
-            alertButtonBottom: .init(hex: "#5A7896"),
-            sheetPanelTop: .init(hex: "#E6E8EA"),
-            sheetPanelBottom: .init(hex: "#CFD3D8"),
-            sheetCharcoalTop: .init(hex: "#4A525C"),
-            sheetCharcoalBottom: .init(hex: "#262C34"),
-            badgeFill: .init(hex: "#8B9BB9")
+            fieldTop: .adaptive(light: "#FFFFFF", dark: "#3A3D42"),
+            fieldBottom: .adaptive(light: "#EDEFF2", dark: "#2E3135"),
+            progressFillTop: .adaptive(light: "#FFFFFF", dark: "#D0D3D6"),
+            progressFillBottom: .adaptive(light: "#DFE3E7", dark: "#9A9EA3"),
+            alertPanelTop: .adaptive(light: "#1D355E", dark: "#12213C"),
+            alertPanelBottom: .adaptive(light: "#12203F", dark: "#0C162B"),
+            alertButtonTop: .adaptive(light: "#AFC3D7", dark: "#8A9FB8"),
+            alertButtonBottom: .adaptive(light: "#5A7896", dark: "#435D77"),
+            sheetPanelTop: .adaptive(light: "#E6E8EA", dark: "#3A3E44"),
+            sheetPanelBottom: .adaptive(light: "#CFD3D8", dark: "#2E3237"),
+            sheetCharcoalTop: .adaptive(light: "#4A525C", dark: "#3A414A"),
+            sheetCharcoalBottom: .adaptive(light: "#262C34", dark: "#1E232A"),
+            badgeFill: .adaptive(light: "#8B9BB9", dark: "#5C6B86"),
         )
 
         public init(
@@ -408,14 +408,14 @@ public extension RetroColors {
         public var labelSelected: Color
 
         public static let retinaClassic = TabBar(
-            top: .init(hex: "#5C6570"),
-            mid: .init(hex: "#252B33"),
-            bottom: .init(hex: "#101318"),
-            selectedWell: .init(hex: "#00000073"),
-            icon: .init(hex: "#D7DBE0"),
-            iconSelected: .init(hex: "#78B6EA"),
-            label: .init(hex: "#E8EBEE"),
-            labelSelected: .init(hex: "#FFFFFF")
+            top: .adaptive(light: "#5C6570", dark: "#4A515A"),
+            mid: .adaptive(light: "#252B33", dark: "#1B1F25"),
+            bottom: .adaptive(light: "#101318", dark: "#0B0D10"),
+            selectedWell: .adaptive(light: "#00000073", dark: "#00000080"),
+            icon: .adaptive(light: "#D7DBE0", dark: "#B9BEC5"),
+            iconSelected: .adaptive(light: "#78B6EA", dark: "#78B6EA"),
+            label: .adaptive(light: "#E8EBEE", dark: "#C9CED5"),
+            labelSelected: .adaptive(light: "#FFFFFF", dark: "#FFFFFF"),
         )
 
         public init(
