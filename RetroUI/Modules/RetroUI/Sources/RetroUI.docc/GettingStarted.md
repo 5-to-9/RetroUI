@@ -8,7 +8,7 @@ Add the package URL to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/niksawtschuk/RetroUI.git", from: "0.1.0")
+    .package(url: "https://github.com/5-to-9/RetroUI.git", from: "0.1.0")
 ],
 targets: [
     .target(

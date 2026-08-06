@@ -50,7 +50,7 @@ the same sources, including the `RetroUI` umbrella module.
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/niksawtschuk/RetroUI.git", from: "0.1.0")
+    .package(url: "https://github.com/5-to-9/RetroUI.git", from: "0.1.0")
 ]
 ```
 
