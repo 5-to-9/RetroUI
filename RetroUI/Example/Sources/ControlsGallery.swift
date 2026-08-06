@@ -43,8 +43,22 @@ struct ControlsGallery: View {
                     VStack(spacing: theme.metrics.spacing.xl) {
                         RetroSlider(value: $brightness)
                             .accessibilityIdentifier("retro.brightness")
-                        RetroSlider(value: $volume, in: 0...10)
-                            .accessibilityIdentifier("retro.volume")
+                        RetroSlider(
+                            value: $volume,
+                            in: 0...10,
+                            leadingIcon: "sun.min",
+                            trailingIcon: "sun.max"
+                        )
+                        .accessibilityIdentifier("retro.volume")
+                    }
+                    .padding(theme.metrics.spacing.md)
+                }
+
+                RetroGroupedSection(title: "Progress") {
+                    VStack(spacing: theme.metrics.spacing.xl) {
+                        RetroProgressView(value: 0.25)
+                        RetroProgressView(value: 0.65)
+                        RetroProgressView(value: 1.0)
                     }
                     .padding(theme.metrics.spacing.md)
                 }

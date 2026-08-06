@@ -2,7 +2,8 @@ import SwiftUI
 import RetroTheme
 import RetroEffects
 
-/// The Retina Classic slider: a recessed track, blue fill, and a metal thumb.
+/// The Retina Classic slider: a thin recessed pill track, blue fill, optional
+/// end icons, and a circular brushed-metal thumb.
 ///
 /// SwiftUI's `SliderStyle` exposes its value as read-only, so this is a custom
 /// view with a `@Binding` instead of a style — the drag gesture owns the value
@@ -13,57 +14,74 @@ public struct RetroSlider: View {
     @Binding private var value: Double
     private let bounds: ClosedRange<Double>
     private let onEditingChanged: (Bool) -> Void
+    private let leadingIcon: String?
+    private let trailingIcon: String?
 
     @State private var isEditing = false
 
     public init(
         value: Binding<Double>,
         in bounds: ClosedRange<Double> = 0...1,
-        onEditingChanged: @escaping (Bool) -> Void = { _ in }
+        onEditingChanged: @escaping (Bool) -> Void = { _ in },
+        leadingIcon: String? = nil,
+        trailingIcon: String? = nil
     ) {
         _value = value
         self.bounds = bounds
         self.onEditingChanged = onEditingChanged
+        self.leadingIcon = leadingIcon
+        self.trailingIcon = trailingIcon
     }
 
     public var body: some View {
-        GeometryReader { proxy in
-            let thumbSize = theme.metrics.size.sliderThumb
-            let usable = max(proxy.size.width - thumbSize, 0)
-            let fraction = fractionValue
-
-            ZStack(alignment: .leading) {
-                Capsule()
-                    .fill(trackGradient)
-                    .frame(height: theme.metrics.size.sliderTrackHeight)
-                    .retroInnerShadow(
-                        radius: 2,
-                        y: 1,
-                        cornerRadius: theme.metrics.size.sliderTrackHeight / 2
-                    )
-
-                Capsule()
-                    .fill(fillGradient)
-                    .frame(
-                        width: max(usable * fraction + thumbSize / 2, 0),
-                        height: theme.metrics.size.sliderTrackHeight
-                    )
-
-                Circle()
-                    .fill(thumbGradient)
-                    .frame(width: thumbSize, height: thumbSize)
-                    .overlay {
-                        Circle()
-                            .strokeBorder(theme.colors.border.controlDark.opacity(0.6), lineWidth: theme.metrics.border.hairline)
-                    }
-                    .shadow(color: .black.opacity(0.3), radius: 1.5, y: 1)
-                    .offset(x: usable * fraction)
+        HStack(spacing: theme.metrics.spacing.sm) {
+            if let leadingIcon {
+                Image(systemName: leadingIcon)
+                    .font(.system(size: 12, weight: .regular))
+                    .foregroundStyle(theme.colors.text.secondary)
+                    .accessibilityHidden(true)
             }
-            .frame(maxHeight: .infinity)
-            .contentShape(Rectangle())
-            .gesture(dragGesture(usableWidth: usable))
+
+            GeometryReader { proxy in
+                let thumbSize = theme.metrics.size.sliderThumb
+                let usable = max(proxy.size.width - thumbSize, 0)
+                let fraction = fractionValue
+
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(trackGradient)
+                        .frame(height: theme.metrics.size.sliderTrackHeight)
+                        .retroInnerShadow(
+                            radius: 2,
+                            y: 1,
+                            cornerRadius: theme.metrics.size.sliderTrackHeight / 2
+                        )
+
+                    Capsule()
+                        .fill(fillGradient)
+                        .frame(
+                            width: max(usable * fraction + thumbSize / 2, 0),
+                            height: theme.metrics.size.sliderTrackHeight
+                        )
+
+                    RetroSliderThumb(size: thumbSize)
+                        .offset(x: usable * fraction)
+                }
+                .frame(maxHeight: .infinity)
+                .contentShape(Rectangle())
+                .gesture(dragGesture(usableWidth: usable))
+            }
+            .frame(minHeight: theme.metrics.size.sliderThumb)
+
+            if let trailingIcon {
+                Image(systemName: trailingIcon)
+                    .font(.system(size: 12, weight: .regular))
+                    .foregroundStyle(theme.colors.text.secondary)
+                    .accessibilityHidden(true)
+            }
         }
-        .frame(minHeight: theme.metrics.size.sliderThumb)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel("Slider")
         .accessibilityValue(Text(verbatim: String(format: "%.1f", value)))
         .accessibilityAdjustableAction { direction in
             let step = (bounds.upperBound - bounds.lowerBound) / 10
@@ -105,10 +123,6 @@ public struct RetroSlider: View {
     private var fillGradient: LinearGradient {
         theme.blueButtonGradient
     }
-
-    private var thumbGradient: LinearGradient {
-        theme.metalThumbGradient
-    }
 }
 
 #Preview {
@@ -117,7 +131,12 @@ public struct RetroSlider: View {
 
     VStack(spacing: 24) {
         RetroSlider(value: $brightness)
-        RetroSlider(value: $volume, in: 0...10)
+        RetroSlider(
+            value: $volume,
+            in: 0...10,
+            leadingIcon: "sun.min",
+            trailingIcon: "sun.max"
+        )
     }
     .padding(20)
     .retroLinenBackground()

@@ -25,7 +25,12 @@ public struct RetroNavigationChrome: View {
     public var body: some View {
         ZStack {
             theme.navigationGradient
-                .retroGloss(heightFraction: 0.3, opacity: 0.10)
+                GeometryReader { proxy in
+                    Rectangle()
+                        .fill(.white.opacity(0.12))
+                        .frame(height: proxy.size.height * 0.18)
+                }
+                .allowsHitTesting(false)
 
             VStack {
                 Spacer()

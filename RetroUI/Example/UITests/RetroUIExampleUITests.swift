@@ -24,8 +24,10 @@ final class RetroUIExampleUITests: XCTestCase {
 
     /// Scrolls until `element` is on screen and hittable, waiting for the
     /// catalog to render first so early swipes don't hit an empty scroll view.
+    /// Waits for a pushed gallery's Back button rather than the nav bar, since
+    /// the Music Player reference hides the system navigation bar.
     private func scrollTo(_ element: XCUIElement, maxSwipes: Int = 10) {
-        XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10), "App should render")
+        XCTAssertTrue(app.buttons["Back"].firstMatch.waitForExistence(timeout: 10), "App should render")
         for _ in 0..<maxSwipes {
             if element.exists && element.isHittable {
                 return
@@ -65,7 +67,7 @@ final class RetroUIExampleUITests: XCTestCase {
     func testCatalogLoads() {
         XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["RetroUI"].waitForExistence(timeout: 5))
-        for row in ["Bars & Chrome", "Grouped Rows", "Buttons", "Controls"] {
+        for row in ["Bars & Chrome", "Grouped Rows", "Buttons", "Controls", "Alerts & Sheets", "Media", "Settings (Reference)", "Music Player (Reference)"] {
             XCTAssertTrue(app.staticTexts[row].exists, "Missing category \(row)")
         }
     }
@@ -77,9 +79,9 @@ final class RetroUIExampleUITests: XCTestCase {
     }
 
     func testEachGalleryOpens() {
-        for gallery in ["Bars & Chrome", "Grouped Rows", "Buttons", "Controls"] {
+        for gallery in ["Bars & Chrome", "Grouped Rows", "Buttons", "Controls", "Alerts & Sheets", "Media", "Settings (Reference)", "Music Player (Reference)"] {
             openGallery(gallery)
-            XCTAssertTrue(app.navigationBars.firstMatch.exists)
+            XCTAssertTrue(app.buttons["Back"].firstMatch.exists, "Back button should exist in \(gallery)")
             popToRoot()
         }
     }
@@ -151,6 +153,61 @@ final class RetroUIExampleUITests: XCTestCase {
         XCTAssertNotEqual(before, after, "Adjusting the UISlider should change its value")
     }
 
+    // MARK: - New galleries
+
+    func testBrushedMetalSliderRespondsToDrag() {
+        openGallery("Media")
+        let slider = app.descendants(matching: .any)["retro.volumeSlider"]
+        scrollTo(slider)
+        let before = slider.value as? String
+        let start = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+        let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        let after = slider.value as? String
+        XCTAssertNotEqual(before, after, "Dragging the brushed-metal slider should change its value")
+    }
+
+    func testActionSheetButtonsExist() {
+        openGallery("Alerts & Sheets")
+        let delete = app.buttons["Delete Draft"]
+        scrollTo(delete)
+        delete.tap()
+        XCTAssertTrue(app.buttons["Cancel"].exists, "Cancel button should exist")
+    }
+
+    func testTextFieldAcceptsText() {
+        openGallery("Alerts & Sheets")
+        let email = app.textFields.element(boundBy: 1)
+        scrollTo(email)
+        email.tap()
+        email.typeText("jane@example.com")
+        XCTAssertEqual(email.value as? String, "jane@example.com")
+    }
+
+    // MARK: - Reference screens
+
+    func testReferenceSettingsToggleFlips() {
+        openGallery("Settings (Reference)")
+        let toggle = app.switches.firstMatch
+        scrollTo(toggle)
+        let before = toggle.value as? String
+        toggle.tap()
+        let after = toggle.value as? String
+        XCTAssertNotEqual(before, after, "Airplane Mode switch should flip")
+    }
+
+    func testReferenceVolumeSliderAdjusts() {
+        openGallery("Music Player (Reference)")
+        let slider = app.descendants(matching: .any)["reference.volumeSlider"]
+        scrollTo(slider)
+        let before = slider.value as? String
+        let start = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5))
+        let end = slider.coordinate(withNormalizedOffset: CGVector(dx: 0.8, dy: 0.5))
+        start.press(forDuration: 0.1, thenDragTo: end)
+        let after = slider.value as? String
+        XCTAssertNotEqual(before, after, "Music volume slider should change its value")
+    }
+
     // MARK: - Visual evidence
 
     /// Captures catalog screenshots across galleries and control states into
@@ -184,6 +241,22 @@ final class RetroUIExampleUITests: XCTestCase {
 
         openGallery("Bars & Chrome")
         attachScreenshot("07-bars-chrome")
+        popToRoot()
+
+        openGallery("Alerts & Sheets")
+        attachScreenshot("08-alerts-and-sheets")
+        popToRoot()
+
+        openGallery("Media")
+        attachScreenshot("09-media-composition")
+        popToRoot()
+
+        openGallery("Settings (Reference)")
+        attachScreenshot("10-settings-reference")
+        popToRoot()
+
+        openGallery("Music Player (Reference)")
+        attachScreenshot("11-music-player-reference")
     }
 
     private func attachScreenshot(_ name: String) {

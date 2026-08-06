@@ -81,6 +81,16 @@ let project = Project(
         ]),
         libraryTestTarget(name: "RetroUIKit", dependencies: [.target(name: "RetroUIKit")]),
 
+        // Full-screen example composables that replicate the Martin Nobel
+        // reference screenshots. Library-pure: this module only composes
+        // RetroTheme/Effects/Styles/Components and holds no new design tokens.
+        libraryTarget(name: "RetroReference", dependencies: [
+            .target(name: "RetroTheme"),
+            .target(name: "RetroEffects"),
+            .target(name: "RetroStyles"),
+            .target(name: "RetroComponents"),
+        ]),
+
         .target(
             name: "RetroUISnapshotTests",
             destinations: .iOS,
@@ -94,6 +104,7 @@ let project = Project(
                 .target(name: "RetroEffects"),
                 .target(name: "RetroStyles"),
                 .target(name: "RetroComponents"),
+                .target(name: "RetroReference"),
                 .external(name: "SnapshotTesting"),
             ],
             settings: settings()
@@ -130,6 +141,7 @@ let project = Project(
                 .target(name: "RetroStyles"),
                 .target(name: "RetroComponents"),
                 .target(name: "RetroUIKit"),
+                .target(name: "RetroReference"),
             ],
             settings: settings(overrides: appVersioning.merging([
                 "ASSETCATALOG_COMPILER_APPICON_NAME": .string("AppIcon"),

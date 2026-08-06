@@ -48,6 +48,11 @@ public struct RetroBackButtonStyle: ButtonStyle {
                 RetroBackArrowShape()
                     .fill(fill(configuration.isPressed))
             }
+            .overlay {
+                RetroBackArrowShape()
+                    .stroke(theme.colors.border.controlDark, lineWidth: theme.metrics.border.standard)
+            }
+            .clipShape(RetroBackArrowShape())
             .retroGloss(heightFraction: 0.35, opacity: configuration.isPressed ? 0.05 : 0.16)
             .contentShape(RetroBackArrowShape())
             .offset(y: configuration.isPressed ? 1 : 0)

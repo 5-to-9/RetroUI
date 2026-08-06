@@ -32,7 +32,7 @@ public struct RetroSwitchControl: UIViewRepresentable {
 
     public func updateUIView(_ uiSwitch: UISwitch, context: Context) {
         uiSwitch.isOn = isOn
-        uiSwitch.onTintColor = UIColor(onTintColor ?? theme.colors.accent.greenTop)
+        uiSwitch.onTintColor = UIColor(onTintColor ?? theme.colors.toggle.onStopTop)
         uiSwitch.tintColor = UIColor(tintColor ?? theme.colors.background.canvas)
     }
 

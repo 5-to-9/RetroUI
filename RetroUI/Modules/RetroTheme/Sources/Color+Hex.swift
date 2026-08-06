@@ -11,7 +11,8 @@ public extension Color {
         let r, g, b, a: UInt64
         switch cleaned.count {
         case 8:
-            (a, r, g, b) = (value >> 24, value >> 16 & 0xFF, value >> 8 & 0xFF, value & 0xFF)
+            // Tokens use RRGGBBAA (e.g. "#FFFFFFCC" = white at 80%).
+            (r, g, b, a) = (value >> 24, value >> 16 & 0xFF, value >> 8 & 0xFF, value & 0xFF)
         default:
             (a, r, g, b) = (0xFF, value >> 16, value >> 8 & 0xFF, value & 0xFF)
         }

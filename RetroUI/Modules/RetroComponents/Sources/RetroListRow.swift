@@ -9,8 +9,10 @@ public struct RetroListRow: View {
     public var title: String
     public var subtitle: String?
     public var value: String?
+    public var badge: String?
     public var systemImage: String?
     public var iconColor: Color?
+    public var glyphColor: Color?
     public var accessory: RetroListRowAccessory
     public var isSelected: Bool
     public var action: (() -> Void)?
@@ -19,8 +21,10 @@ public struct RetroListRow: View {
         title: String,
         subtitle: String? = nil,
         value: String? = nil,
+        badge: String? = nil,
         systemImage: String? = nil,
         iconColor: Color? = nil,
+        glyphColor: Color? = nil,
         accessory: RetroListRowAccessory = .none,
         isSelected: Bool = false,
         action: (() -> Void)? = nil
@@ -28,8 +32,10 @@ public struct RetroListRow: View {
         self.title = title
         self.subtitle = subtitle
         self.value = value
+        self.badge = badge
         self.systemImage = systemImage
         self.iconColor = iconColor
+        self.glyphColor = glyphColor
         self.accessory = accessory
         self.isSelected = isSelected
         self.action = action
@@ -56,7 +62,11 @@ public struct RetroListRow: View {
     private var rowContent: some View {
         HStack(spacing: theme.metrics.spacing.iconToLabel) {
             if let systemImage {
-                RetroIconWell(color: iconColor ?? theme.colors.text.tertiary, systemImage: systemImage)
+                RetroIconWell(
+                    color: iconColor ?? theme.colors.text.tertiary,
+                    systemImage: systemImage,
+                    glyphColor: glyphColor ?? .white
+                )
             }
 
             VStack(alignment: .leading, spacing: 2) {
@@ -77,8 +87,21 @@ public struct RetroListRow: View {
             if let value {
                 Text(value)
                     .font(theme.typography.font(.rowValue))
-                    .foregroundStyle(theme.colors.text.secondary)
+                    .foregroundStyle(theme.colors.text.link)
                     .lineLimit(1)
+            }
+
+            if let badge {
+                Text(badge)
+                    .font(Font.custom("HelveticaNeue-Bold", size: 12))
+                    .foregroundStyle(theme.colors.text.inverse)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 3)
+                    .background {
+                        Capsule()
+                            .fill(theme.colors.form.badgeFill)
+                    }
+                    .accessibilityHidden(true)
             }
 
             accessoryView

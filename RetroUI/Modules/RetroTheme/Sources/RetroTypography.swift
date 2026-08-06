@@ -42,7 +42,7 @@ public struct RetroTypography: Sendable, Equatable {
         case .navigationTitle:
             return Spec(name: "HelveticaNeue-Bold", size: 20)
         case .rowTitle:
-            return Spec(name: "HelveticaNeue", size: 17)
+            return Spec(name: "HelveticaNeue-Bold", size: 17)
         case .rowValue:
             return Spec(name: "HelveticaNeue", size: 16)
         case .sectionHeader:

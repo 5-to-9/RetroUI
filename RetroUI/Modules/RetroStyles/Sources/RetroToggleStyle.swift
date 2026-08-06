@@ -1,9 +1,9 @@
 import SwiftUI
 import RetroTheme
-import RetroEffects
 
-/// The Retina Classic switch: a 79×27 capsule track with a metal thumb. The on
-/// state uses the green gradient; the off state a neutral grey. Pressing
+/// The Retina Classic switch: a 79×27 glossy capsule track with a near-full-height
+/// circular thumb. The on state uses the blue gradient; the off state a light
+/// silver. Pressing physically moves the thumb and re-lights the track.
 /// physically moves the thumb and re-lights the track.
 public struct RetroToggleStyle: ToggleStyle {
     @Environment(\.retroTheme) private var theme
@@ -37,28 +37,69 @@ public struct RetroToggleStyle: ToggleStyle {
                     Capsule()
                         .strokeBorder(trackStroke(configuration.isOn), lineWidth: theme.metrics.border.standard)
                 }
+                .overlay {
+                    Capsule()
+                        .strokeBorder(
+                            LinearGradient(
+                                stops: [
+                                    .init(color: .white.opacity(0.68), location: 0),
+                                    .init(color: .white.opacity(0.12), location: 0.45),
+                                    .init(color: .black.opacity(0.18), location: 1),
+                                ],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            ),
+                            lineWidth: theme.metrics.border.standard
+                        )
+                        .padding(theme.metrics.border.standard)
+                }
 
-            Capsule()
-                .fill(theme.metalThumbGradient)
+            // The original control exposes just the active-side label.
+            HStack {
+                if configuration.isOn {
+                    Text("ON")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(theme.colors.text.inverse)
+                        .padding(.leading, theme.metrics.spacing.sm)
+                }
+                Spacer(minLength: 0)
+                if !configuration.isOn {
+                    Text("OFF")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(theme.colors.toggle.offLabel)
+                        .padding(.trailing, theme.metrics.spacing.sm)
+                }
+            }
+
+            // Glossy circular thumb, nearly track height.
+            Circle()
+                .fill(theme.toggleThumbGradient)
                 .frame(
                     width: theme.metrics.size.toggleHeight - theme.metrics.border.standard * 2,
                     height: theme.metrics.size.toggleHeight - theme.metrics.border.standard * 2
                 )
                 .overlay {
-                    Capsule()
-                        .strokeBorder(theme.colors.border.controlDark.opacity(0.5), lineWidth: theme.metrics.border.hairline)
+                    Circle()
+                        .strokeBorder(theme.colors.toggle.thumbRim, lineWidth: theme.metrics.border.standard)
                 }
-                .padding(.horizontal, theme.metrics.border.standard)
+                .overlay(alignment: .top) {
+                    Circle()
+                        .strokeBorder(.white.opacity(0.48), lineWidth: theme.metrics.border.standard)
+                        .padding(theme.metrics.border.standard)
+                }
+                .shadow(color: .black.opacity(0.22), radius: 1, y: 1)
         }
         .frame(width: theme.metrics.size.toggleWidth, height: theme.metrics.size.toggleHeight)
+        .clipShape(Capsule())
+        .compositingGroup()
     }
 
     private func trackFill(_ isOn: Bool) -> LinearGradient {
-        isOn ? theme.greenToggleGradient : theme.metalTrackGradient
+        isOn ? theme.toggleGradient : theme.toggleOffGradient
     }
 
     private func trackStroke(_ isOn: Bool) -> Color {
-        isOn ? theme.colors.accent.greenStroke : theme.colors.metal.trackStroke
+        isOn ? theme.colors.toggle.onStroke : theme.colors.toggle.offStroke
     }
 }
 

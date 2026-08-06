@@ -93,7 +93,7 @@ public extension RetroMetrics {
             xs: 3,
             sm: 5,
             md: 8,
-            groupedCard: 10,
+            groupedCard: 8,
             button: 6,
             barButton: 5,
             searchField: 8,

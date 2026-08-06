@@ -5,6 +5,9 @@ import RetroStyles
 @MainActor
 @Suite("Buttons")
 struct ButtonSnapshots {
+    // Buttons get a fixed width: their labels use `Font.custom(_:relativeTo:)`,
+    // which measures ~zero in the `sizeThatFits(in: .zero)` snapshot pass, so
+    // auto sizing would collapse them to empty pills.
     @Test
     func `glossy button renders including disabled`() {
         assertRetroSnapshot(
@@ -15,6 +18,7 @@ struct ButtonSnapshots {
                     .buttonStyle(.retro)
                     .disabled(true)
             }
+            .frame(width: 200)
             .padding(16)
         )
     }
@@ -34,6 +38,7 @@ struct ButtonSnapshots {
                 .buttonStyle(.retroAdd)
                 .accessibilityLabel("Add")
             }
+            .frame(width: 320)
             .padding(16)
         )
     }
@@ -46,6 +51,7 @@ struct ButtonSnapshots {
                 Label("Delete", systemImage: "trash")
             }
             .buttonStyle(.retroBarDestructive)
+            .frame(width: 180)
             .padding(16)
         )
     }

@@ -3,10 +3,9 @@ import RetroTheme
 import RetroComponents
 
 /// Bars & Chrome gallery: the blue navigation chrome over a faux Settings-style
-/// screen, plus the dark glossy tab-bar chrome in a live tab view.
+/// screen, plus the dark glossy tab-bar chrome.
 struct BarsGallery: View {
     @Environment(\.retroTheme) private var theme
-    @State private var tab = 0
 
     var body: some View {
         GalleryScreen("Bars & Chrome") {
@@ -26,26 +25,23 @@ struct BarsGallery: View {
                 }
 
                 RetroGroupedSection(title: "Tab Bar") {
-                    TabView(selection: $tab) {
-                        Text("First")
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .retroLinenBackground()
-                            .tabItem { Label("First", systemImage: "star") }
-                            .tag(0)
-                        Text("Second")
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .retroLinenBackground()
-                            .tabItem { Label("Second", systemImage: "gear") }
-                            .tag(1)
-                        Text("Third")
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .retroLinenBackground()
-                            .tabItem { Label("Third", systemImage: "square.grid.2x2") }
-                            .tag(2)
+                    ZStack(alignment: .top) {
+                        RetroTabBarChrome()
+                        HStack {
+                            Label("First", systemImage: "star")
+                            Spacer()
+                            Label("Second", systemImage: "gear")
+                            Spacer()
+                            Label("Third", systemImage: "square.grid.2x2")
+                        }
+                        .font(theme.typography.font(.caption))
+                        .foregroundStyle(theme.colors.tabBar.icon)
+                        .padding(.horizontal, theme.metrics.spacing.xl)
+                        .padding(.top, theme.metrics.spacing.sm)
+                        .frame(maxHeight: .infinity, alignment: .top)
                     }
-                    .frame(height: 260)
+                    .frame(height: theme.metrics.size.tabBarVisualHeight + theme.metrics.spacing.xl)
                     .clipShape(RoundedRectangle(cornerRadius: theme.metrics.radius.groupedCard, style: .continuous))
-                    .retroTabBarBackground()
                     .padding(theme.metrics.spacing.sm)
                 }
 

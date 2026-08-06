@@ -47,7 +47,7 @@
       "disabled": "#7B8189"
     },
     "border": {
-      "groupedOuter": "#7B8490",
+      "groupedOuter": "#AEB3BA",
       "groupedInner": "#FFFFFFCC",
       "separator": "#C7CBD0",
       "controlDark": "#3C4652",
@@ -59,9 +59,6 @@
       "blueBottom": "#3D6E9E",
       "bluePressedTop": "#3A648E",
       "bluePressedBottom": "#6F96BC",
-      "greenTop": "#8FD25F",
-      "greenBottom": "#3A8D28",
-      "greenStroke": "#2E641F",
       "redTop": "#D86B69",
       "redBottom": "#9B2929",
       "redStroke": "#702020"
@@ -75,58 +72,167 @@
       "iconSelected": "#78B6EA",
       "label": "#E8EBEE",
       "labelSelected": "#FFFFFF"
+    },
+    "metal": {
+      "thumbTop": "#FFFFFF",
+      "thumbUpperMid": "#E9EBED",
+      "thumbLowerMid": "#C5C8CC",
+      "thumbBottom": "#F5F6F7",
+      "trackTop": "#FAFAFA",
+      "trackBottom": "#D7D7D7",
+      "trackStroke": "#9A9A9A",
+      "segmentTop": "#D3D6DA",
+      "segmentBottom": "#C7CBCF",
+      "segmentSelectedTop": "#2A3440",
+      "segmentSelectedBottom": "#161E26",
+      "glossTop": "#FFFFFF",
+      "glossBottom": "#D8D8D8",
+      "bezel": "#53575B"
+    },
+    "form": {
+      "fieldTop": "#FFFFFF",
+      "fieldBottom": "#EDEFF2",
+      "progressFillTop": "#FFFFFF",
+      "progressFillBottom": "#DFE3E7",
+      "alertPanelTop": "#1D355E",
+      "alertPanelBottom": "#12203F",
+      "alertButtonTop": "#AFC3D7",
+      "alertButtonBottom": "#5A7896",
+      "sheetPanelTop": "#E6E8EA",
+      "sheetPanelBottom": "#CFD3D8",
+      "sheetCharcoalTop": "#4A525C",
+      "sheetCharcoalBottom": "#262C34"
+    },
+    "toggle": {
+      "onStopTop": "#0071CF",
+      "onStopUpperMid": "#007FEA",
+      "onStopLowerMid": "#2190EC",
+      "onStopBottom": "#6EB5F3",
+      "onStroke": "#0B5E9D",
+      "offTop": "#EEEEEE",
+      "offMid": "#F9F9F9",
+      "offBottom": "#FFFFFF",
+      "offStroke": "#898989",
+      "thumbTop": "#D0D0D0",
+      "thumbUpperMid": "#E5E5E5",
+      "thumbBottom": "#FFFFFF",
+      "thumbRim": "#737373",
+      "offLabel": "#777777"
     }
   },
   "gradient": {
     "navigation": {
       "angle": 90,
       "stops": [
-        { "location": 0.0, "color": "{color.chrome.navigationTop}" },
-        { "location": 0.46, "color": "{color.chrome.navigationUpperMid}" },
-        { "location": 0.54, "color": "{color.chrome.navigationLowerMid}" },
-        { "location": 1.0, "color": "{color.chrome.navigationBottom}" }
+        {
+          "location": 0.0,
+          "color": "{color.chrome.navigationTop}"
+        },
+        {
+          "location": 0.46,
+          "color": "{color.chrome.navigationUpperMid}"
+        },
+        {
+          "location": 0.54,
+          "color": "{color.chrome.navigationLowerMid}"
+        },
+        {
+          "location": 1.0,
+          "color": "{color.chrome.navigationBottom}"
+        }
       ]
     },
     "blueButton": {
       "angle": 90,
       "stops": [
-        { "location": 0.0, "color": "#B8CFE5" },
-        { "location": 0.48, "color": "{color.accent.blueTop}" },
-        { "location": 0.52, "color": "#5A86B2" },
-        { "location": 1.0, "color": "{color.accent.blueBottom}" }
+        {
+          "location": 0.0,
+          "color": "#B8CFE5"
+        },
+        {
+          "location": 0.48,
+          "color": "{color.accent.blueTop}"
+        },
+        {
+          "location": 0.52,
+          "color": "#5A86B2"
+        },
+        {
+          "location": 1.0,
+          "color": "{color.accent.blueBottom}"
+        }
       ]
     },
     "blueButtonPressed": {
       "angle": 90,
       "stops": [
-        { "location": 0.0, "color": "{color.accent.bluePressedTop}" },
-        { "location": 1.0, "color": "{color.accent.bluePressedBottom}" }
+        {
+          "location": 0.0,
+          "color": "{color.accent.bluePressedTop}"
+        },
+        {
+          "location": 1.0,
+          "color": "{color.accent.bluePressedBottom}"
+        }
       ]
     },
     "greenToggle": {
       "angle": 90,
       "stops": [
-        { "location": 0.0, "color": "#B8E493" },
-        { "location": 0.48, "color": "{color.accent.greenTop}" },
-        { "location": 0.52, "color": "#68B943" },
-        { "location": 1.0, "color": "{color.accent.greenBottom}" }
+        {
+          "location": 0.0,
+          "color": "#B8E493"
+        },
+        {
+          "location": 0.48,
+          "color": "{color.accent.greenTop}"
+        },
+        {
+          "location": 0.52,
+          "color": "#68B943"
+        },
+        {
+          "location": 1.0,
+          "color": "{color.accent.greenBottom}"
+        }
       ]
     },
     "tabBar": {
       "angle": 90,
       "stops": [
-        { "location": 0.0, "color": "{color.tabBar.top}" },
-        { "location": 0.18, "color": "{color.tabBar.mid}" },
-        { "location": 1.0, "color": "{color.tabBar.bottom}" }
+        {
+          "location": 0.0,
+          "color": "{color.tabBar.top}"
+        },
+        {
+          "location": 0.18,
+          "color": "{color.tabBar.mid}"
+        },
+        {
+          "location": 1.0,
+          "color": "{color.tabBar.bottom}"
+        }
       ]
     },
     "metalThumb": {
       "angle": 90,
       "stops": [
-        { "location": 0.0, "color": "#FFFFFF" },
-        { "location": 0.45, "color": "#E9EBED" },
-        { "location": 0.55, "color": "#C5C8CC" },
-        { "location": 1.0, "color": "#F5F6F7" }
+        {
+          "location": 0.0,
+          "color": "#FFFFFF"
+        },
+        {
+          "location": 0.45,
+          "color": "#E9EBED"
+        },
+        {
+          "location": 0.55,
+          "color": "#C5C8CC"
+        },
+        {
+          "location": 1.0,
+          "color": "#F5F6F7"
+        }
       ]
     }
   },
@@ -274,7 +380,7 @@
       "tileHeight": 4,
       "foreground": "{color.background.linenDark}",
       "background": "{color.background.linenLight}",
-      "opacity": 0.45,
+      "opacity": 0.3,
       "seed": 6,
       "maximumLuminanceDelta": 0.08
     },
@@ -338,8 +444,18 @@
       "slow": 280
     },
     "curve": {
-      "press": [0.2, 0.8, 0.2, 1.0],
-      "standard": [0.4, 0.0, 0.2, 1.0]
+      "press": [
+        0.2,
+        0.8,
+        0.2,
+        1.0
+      ],
+      "standard": [
+        0.4,
+        0.0,
+        0.2,
+        1.0
+      ]
     },
     "reduceMotion": {
       "durationScale": 0,

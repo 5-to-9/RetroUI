@@ -38,6 +38,26 @@ struct RetroEffectsTests {
         )
     }
 
+    @Test
+    func `brushed metal disc is deterministic and seed-sensitive`() {
+        // Use the uncached generator: `disc()` returns the same cached object,
+        // which would make the equality check vacuous.
+        #expect(
+            pixelData(of: RetroBrushedMetal.discImage(seed: 6, pixels: 64))
+                == pixelData(of: RetroBrushedMetal.discImage(seed: 6, pixels: 64))
+        )
+        #expect(
+            pixelData(of: RetroBrushedMetal.discImage(seed: 6, pixels: 64))
+                != pixelData(of: RetroBrushedMetal.discImage(seed: 7, pixels: 64))
+        )
+    }
+
+    @Test
+    func `brushed metal disc has the requested size`() {
+        let disc = RetroBrushedMetal.disc(seed: 6, pixels: 96)
+        #expect(disc.size == CGSize(width: 96, height: 96))
+    }
+
     private func pixelData(of image: UIImage) -> [UInt8] {
         let cgImage = image.cgImage!
         let width = cgImage.width

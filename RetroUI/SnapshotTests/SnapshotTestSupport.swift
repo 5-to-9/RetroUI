@@ -27,10 +27,7 @@ func assertRetroSnapshot<Content: View>(
     testName: String = #function,
     line: UInt = #line
 ) {
-    var traits = UITraitCollection()
-    if let sizeCategory {
-        traits = UITraitCollection(preferredContentSizeCategory: sizeCategory)
-    }
+    var traits = UITraitCollection(preferredContentSizeCategory: sizeCategory ?? .large)
 
     let layout: SwiftUISnapshotLayout
     if let width, let height {

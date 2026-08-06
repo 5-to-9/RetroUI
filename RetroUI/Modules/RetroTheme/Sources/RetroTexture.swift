@@ -20,7 +20,7 @@ public struct RetroTexture: Sendable, Equatable {
         linenTileHeight: 4,
         linenForeground: .init(hex: "#CDD2D9"),
         linenBackground: .init(hex: "#E0E3E8"),
-        linenOpacity: 0.45,
+        linenOpacity: 0.30,
         seed: 6
     )
 

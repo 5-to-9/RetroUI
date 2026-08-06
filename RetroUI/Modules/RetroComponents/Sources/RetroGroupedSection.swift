@@ -20,8 +20,8 @@ public struct RetroSeparator: View {
     }
 }
 
-/// A white grouped card: dark outer stroke, inner top highlight, restrained
-/// shadow, and a 10pt corner radius. Hosts `RetroListRow`s and separators.
+/// A white grouped card: dark outer stroke, restrained shadow, and a tight
+/// corner radius. Hosts `RetroListRow`s and separators as one clipped surface.
 public struct RetroGroupedCard<Content: View>: View {
     @Environment(\.retroTheme) private var theme
 
@@ -32,18 +32,15 @@ public struct RetroGroupedCard<Content: View>: View {
     }
 
     public var body: some View {
-        content
+        // One zero-spacing stack so all rows share a single clipped card surface
+        // (separately-outlined children caused doubled edges and stray dividers
+        // in offscreen snapshot renders).
+        VStack(spacing: 0) { content }
             .background(theme.colors.background.groupedCard)
             .clipShape(RoundedRectangle(cornerRadius: theme.metrics.radius.groupedCard, style: .continuous))
             .overlay {
                 RoundedRectangle(cornerRadius: theme.metrics.radius.groupedCard, style: .continuous)
                     .strokeBorder(theme.colors.border.groupedOuter, lineWidth: theme.metrics.border.standard)
-                    .allowsHitTesting(false)
-            }
-            .overlay {
-                RoundedRectangle(cornerRadius: theme.metrics.radius.groupedCard, style: .continuous)
-                    .strokeBorder(theme.colors.border.groupedInner.opacity(0.8), lineWidth: theme.metrics.border.standard)
-                    .padding(theme.metrics.border.standard)
                     .allowsHitTesting(false)
             }
             .shadow(color: .black.opacity(0.15), radius: 2, y: 1)

@@ -10,6 +10,7 @@ import RetroEffects
 public struct RetroSegmentedControl<Selection: Hashable>: View {
     @Environment(\.retroTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.displayScale) private var displayScale
 
     @Binding private var selection: Selection
     private let segments: [Segment<Selection>]
@@ -66,7 +67,7 @@ public struct RetroSegmentedControl<Selection: Hashable>: View {
             if segment.id != segments.count - 1 {
                 Rectangle()
                     .fill(theme.colors.border.separator)
-                    .frame(width: theme.metrics.border.hairline)
+                    .frame(width: 1 / displayScale)
                     .padding(.vertical, theme.metrics.spacing.xs)
             }
         }
@@ -74,10 +75,10 @@ public struct RetroSegmentedControl<Selection: Hashable>: View {
 
     private var selectedWell: some View {
         RoundedRectangle(cornerRadius: theme.metrics.radius.xs, style: .continuous)
-            .fill(theme.blueButtonGradient)
+            .fill(theme.segmentSelectedGradient)
             .padding(.vertical, theme.metrics.border.standard)
             .padding(.horizontal, theme.metrics.border.standard)
-            .retroGloss(heightFraction: 0.4, opacity: 0.22)
+            .retroGloss(heightFraction: 0.35, opacity: 0.12)
             .clipShape(RoundedRectangle(cornerRadius: theme.metrics.radius.xs, style: .continuous))
     }
 

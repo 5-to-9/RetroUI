@@ -18,7 +18,7 @@ public struct RetroBarButtonStyle: ButtonStyle {
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(theme.typography.font(.buttonLabel))
-            .foregroundStyle(foregroundColor)
+            .foregroundStyle(theme.colors.text.inverse)
             .padding(.horizontal, theme.metrics.spacing.md)
             .frame(minHeight: theme.metrics.size.barButtonMinimumHeight)
             .background {
@@ -36,10 +36,6 @@ public struct RetroBarButtonStyle: ButtonStyle {
             .opacity(isEnabled ? 1 : 0.55)
             .saturation(isEnabled ? 1 : 0.55)
             .animation(.retro(.easeOut(duration: theme.motion.pressDuration), reduceMotion: reduceMotion), value: configuration.isPressed)
-    }
-
-    private var foregroundColor: Color {
-        destructive ? theme.colors.text.destructive : theme.colors.text.inverse
     }
 
     private func fill(_ pressed: Bool) -> LinearGradient {

@@ -58,6 +58,27 @@ struct ControlSnapshots {
     }
 
     @Test
+    func `progress view renders at a partial fill`() {
+        assertRetroSnapshot(
+            RetroProgressView(value: 0.6)
+                .frame(width: 260)
+                .padding(16)
+        )
+    }
+
+    @Test
+    func `progress view renders empty and full`() {
+        assertRetroSnapshot(
+            VStack(spacing: 16) {
+                RetroProgressView(value: 0.0)
+                RetroProgressView(value: 1.0)
+            }
+            .frame(width: 260)
+            .padding(16)
+        )
+    }
+
+    @Test
     func `controls scale to accessibility text sizes`() {
         // Labels grow at accessibility sizes, so the container needs a fixed,
         // generous width rather than the standard-size intrinsic width.

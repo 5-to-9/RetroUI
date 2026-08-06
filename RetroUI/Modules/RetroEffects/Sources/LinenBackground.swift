@@ -2,12 +2,12 @@ import SwiftUI
 import UIKit
 import RetroTheme
 
-/// The Retina Classic canvas: a subtle blue-grey gradient overlaid with fine
-/// diagonal pinstripes and deterministic noise.
+/// The Retina Classic canvas: a blue-grey gradient overlaid with fine vertical
+/// woven fabric fibers and deterministic noise.
 ///
-/// The stripes are a procedurally generated tiled image (per the token spec
-/// `texture.linen.type = procedural-tile`), which also renders reliably in
-/// snapshot layer captures — unlike a `Canvas`-based draw.
+/// The fabric is a procedurally generated tiled image (per the token spec
+/// `texture.linen.type = procedural-tile`), which renders reliably in snapshot
+/// layer captures — unlike a `Canvas`-based draw.
 public struct RetroLinenBackground: View {
     @Environment(\.retroTheme) private var theme
 
@@ -35,7 +35,7 @@ public struct RetroLinenBackground: View {
         .ignoresSafeArea()
     }
 
-    /// Returns a cached diagonal-pinstripe tile for the given seed.
+    /// Returns a cached woven-fabric tile for the given seed.
     static func tiledLinenImage(seed: UInt64) -> UIImage {
         cacheLock.lock()
         defer { cacheLock.unlock() }
@@ -47,19 +47,27 @@ public struct RetroLinenBackground: View {
         return image
     }
 
-    /// Generates an 8×8 tile of fine 45° light stripes on transparency.
+    /// Generates a 4×4 tile of vertical woven fibers (dominant) with weaker
+    /// horizontal cross-fibers on transparency, matching the iOS 6 fabric.
     static func linenTileImage(seed: UInt64) -> UIImage {
-        let size = 8
+        let size = 4
         var rng = SplitMix64(seed: seed)
         var data = [UInt8](repeating: 0, count: size * size * 4)
 
         for y in 0..<size {
             for x in 0..<size {
                 let offset = (y * size + x) * 4
-                if (x + y) % size == 0 {
-                    let alpha: UInt8 = 170
-                    let value = 215 + Int(rng.next() % 40)
-                    let premultiplied = UInt8(Int(value) * Int(alpha) / 255)
+                var alpha: UInt8 = 0
+                var shade = 200
+                if x % 2 == 0 {
+                    alpha = 105
+                    shade = 190 + Int(rng.next() % 30)
+                } else if y == 1 {
+                    alpha = 40
+                    shade = 200 + Int(rng.next() % 20)
+                }
+                if alpha > 0 {
+                    let premultiplied = UInt8(Int(shade) * Int(alpha) / 255)
                     data[offset + 0] = premultiplied
                     data[offset + 1] = premultiplied
                     data[offset + 2] = premultiplied
