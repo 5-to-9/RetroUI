@@ -63,6 +63,41 @@ public struct RetroNavigationTitle: View {
     }
 }
 
+/// Installs the retro navigation chrome (inline title + back button) onto a
+/// pushed screen. The arrow back button pops via `dismiss`; the system back
+/// button is hidden so the classic shape is the only one shown.
+public struct RetroNavigationBarModifier: ViewModifier {
+    @Environment(\.dismiss) private var dismiss
+
+    public var title: String
+    public var showsBackButton: Bool
+
+    public init(title: String, showsBackButton: Bool) {
+        self.title = title
+        self.showsBackButton = showsBackButton
+    }
+
+    public func body(content: Content) -> some View {
+        content
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    RetroNavigationTitle(title)
+                }
+                if showsBackButton {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button("Back") {
+                            dismiss()
+                        }
+                        .buttonStyle(.retroBack)
+                    }
+                }
+            }
+            .retroNavigationBarBackground()
+            .navigationBarBackButtonHidden(showsBackButton)
+    }
+}
+
 public extension View {
     /// Fills the native navigation bar with the Retina Classic blue chrome.
     /// Visibility is forced: without `.visible`, the background does not paint
@@ -73,15 +108,10 @@ public extension View {
     }
 
     /// Sets an inline, white, embossed navigation title over blue chrome.
-    func retroNavigationBar(_ title: String) -> some View {
-        self
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .principal) {
-                    RetroNavigationTitle(title)
-                }
-            }
-            .retroNavigationBarBackground()
+    /// Pass `showsBackButton: true` on a pushed screen to add the classic
+    /// arrow back button and hide the system one.
+    func retroNavigationBar(_ title: String, showsBackButton: Bool = false) -> some View {
+        modifier(RetroNavigationBarModifier(title: title, showsBackButton: showsBackButton))
     }
 }
 

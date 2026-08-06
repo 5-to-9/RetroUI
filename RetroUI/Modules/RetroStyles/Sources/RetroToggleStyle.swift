@@ -58,14 +58,14 @@ public struct RetroToggleStyle: ToggleStyle {
             HStack {
                 if configuration.isOn {
                     Text("ON")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(theme.typography.font(.controlCaption))
                         .foregroundStyle(theme.colors.text.inverse)
                         .padding(.leading, theme.metrics.spacing.sm)
                 }
                 Spacer(minLength: 0)
                 if !configuration.isOn {
                     Text("OFF")
-                        .font(.system(size: 10, weight: .bold))
+                        .font(theme.typography.font(.controlCaption))
                         .foregroundStyle(theme.colors.toggle.offLabel)
                         .padding(.trailing, theme.metrics.spacing.sm)
                 }
@@ -87,7 +87,7 @@ public struct RetroToggleStyle: ToggleStyle {
                         .strokeBorder(.white.opacity(0.48), lineWidth: theme.metrics.border.standard)
                         .padding(theme.metrics.border.standard)
                 }
-                .shadow(color: .black.opacity(0.22), radius: 1, y: 1)
+                .retroShadow(theme.shadows.toggleThumb)
         }
         .frame(width: theme.metrics.size.toggleWidth, height: theme.metrics.size.toggleHeight)
         .clipShape(Capsule())

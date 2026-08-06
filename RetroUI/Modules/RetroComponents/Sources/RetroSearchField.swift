@@ -18,7 +18,7 @@ public struct RetroSearchField: View {
     public var body: some View {
         HStack(spacing: theme.metrics.spacing.sm) {
             Image(systemName: "magnifyingglass")
-                .font(.system(size: 14, weight: .regular))
+                .font(theme.typography.font(.glyphSecondary))
                 .foregroundStyle(theme.colors.text.tertiary)
 
             TextField(prompt, text: $text)

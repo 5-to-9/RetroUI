@@ -2,10 +2,10 @@ import SwiftUI
 import RetroTheme
 import RetroEffects
 
-/// The system-style rounded rect button: a white/light-grey surface with a
-/// soft bevel and dark blue label — distinct from the glossy blue accent
-/// button, matching the iOS 6 reference crop.
-public struct RetroPlainButtonStyle: ButtonStyle {
+/// The iOS 6 "rounded rect" button: a white/light-grey surface with a soft
+/// bevel and dark blue label — distinct from the glossy blue accent button,
+/// matching the iOS 6 reference crop.
+public struct RetroRoundedRectButtonStyle: ButtonStyle {
     @Environment(\.retroTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isEnabled) private var isEnabled
@@ -37,17 +37,25 @@ public struct RetroPlainButtonStyle: ButtonStyle {
     }
 }
 
-public extension ButtonStyle where Self == RetroPlainButtonStyle {
-    /// The Retina Classic rounded rect (white surface, blue label).
-    static var retroPlain: RetroPlainButtonStyle { RetroPlainButtonStyle() }
+public extension ButtonStyle where Self == RetroRoundedRectButtonStyle {
+    /// The Retina Classic rounded rect button (white surface, blue label).
+    static var retroRoundedRect: RetroRoundedRectButtonStyle { RetroRoundedRectButtonStyle() }
+
+    /// Deprecated. Use ``retroRoundedRect``.
+    @available(*, deprecated, renamed: "retroRoundedRect")
+    static var retroPlain: RetroRoundedRectButtonStyle { RetroRoundedRectButtonStyle() }
 }
+
+/// Deprecated. Use ``RetroRoundedRectButtonStyle``.
+@available(*, deprecated, renamed: "RetroRoundedRectButtonStyle")
+public typealias RetroPlainButtonStyle = RetroRoundedRectButtonStyle
 
 #Preview {
     VStack(spacing: 16) {
         Button("Button") {}
-            .buttonStyle(.retroPlain)
+            .buttonStyle(.retroRoundedRect)
         Button("Button") {}
-            .buttonStyle(.retroPlain)
+            .buttonStyle(.retroRoundedRect)
             .disabled(true)
     }
     .padding()

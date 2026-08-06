@@ -11,6 +11,7 @@ public struct RetroTheme: Sendable, Equatable {
     public var typography: RetroTypography
     public var texture: RetroTexture
     public var motion: RetroMotion
+    public var shadows: RetroShadows
 
     /// The default Retina Classic theme, calibrated from
     /// `Tokens/retina-classic-starter-tokens.json`.
@@ -19,18 +20,20 @@ public struct RetroTheme: Sendable, Equatable {
         metrics: .retinaClassic,
         typography: .retinaClassic,
         texture: .retinaClassic,
-        motion: .retinaClassic
+        motion: .retinaClassic,
+        shadows: .retinaClassic
     )
 
     public init(
         colors: RetroColors, metrics: RetroMetrics, typography: RetroTypography, texture: RetroTexture,
-        motion: RetroMotion
+        motion: RetroMotion, shadows: RetroShadows = .retinaClassic
     ) {
         self.colors = colors
         self.metrics = metrics
         self.typography = typography
         self.texture = texture
         self.motion = motion
+        self.shadows = shadows
     }
 }
 

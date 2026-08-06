@@ -9,7 +9,6 @@ import RetroComponents
 /// glossy icon wells, values, and a working Airplane Mode switch.
 public struct SettingsScreenExample: View {
     @Environment(\.retroTheme) private var theme
-    @Environment(\.dismiss) private var dismiss
 
     @State private var airplaneMode = false
 
@@ -28,16 +27,7 @@ public struct SettingsScreenExample: View {
         }
         .scrollContentBackground(.hidden)
         .retroLinenBackground()
-        .retroNavigationBar("Settings")
-        .navigationBarBackButtonHidden(true)
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button("Back") {
-                    dismiss()
-                }
-                .buttonStyle(.retroBack)
-            }
-        }
+        .retroNavigationBar("Settings", showsBackButton: true)
     }
 
     private var airplaneSection: some View {

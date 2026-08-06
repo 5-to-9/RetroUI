@@ -13,7 +13,7 @@ struct MediaCompositionGallery: View {
     @State private var progress = 0.65
 
     var body: some View {
-        GalleryScreen("Media") {
+        RetroScreen("Media") {
             VStack(spacing: theme.metrics.spacing.groupGap) {
                 RetroGroupedSection(title: "Volume") {
                     RetroSlider(
@@ -37,7 +37,7 @@ struct MediaCompositionGallery: View {
                         } label: {
                             Image(systemName: "backward.fill")
                         }
-                        .buttonStyle(.retroPlain)
+                        .buttonStyle(.retroRoundedRect)
                         Button {
                         } label: {
                             Image(systemName: "play.fill")
@@ -47,7 +47,7 @@ struct MediaCompositionGallery: View {
                         } label: {
                             Image(systemName: "forward.fill")
                         }
-                        .buttonStyle(.retroPlain)
+                        .buttonStyle(.retroRoundedRect)
                         Spacer(minLength: 0)
                     }
                     .padding(theme.metrics.spacing.md)

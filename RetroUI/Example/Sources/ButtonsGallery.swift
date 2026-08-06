@@ -9,7 +9,7 @@ struct ButtonsGallery: View {
     @Environment(\.retroTheme) private var theme
 
     var body: some View {
-        GalleryScreen("Buttons") {
+        RetroScreen("Buttons") {
             VStack(spacing: theme.metrics.spacing.groupGap) {
                 RetroGroupedSection(title: "Primary") {
                     VStack(alignment: .leading, spacing: theme.metrics.spacing.md) {

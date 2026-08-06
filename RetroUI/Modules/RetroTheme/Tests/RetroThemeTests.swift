@@ -38,6 +38,24 @@ struct RetroThemeTests {
     }
 
     @Test
+    func `glyph roles resolve to fixed size system fonts`() {
+        let typography = RetroTypography.retinaClassic
+        #expect(typography.font(.glyph) == typography.font(.glyph, relativeTo: .caption), "Glyph roles ignore the text style")
+        #expect(typography.font(.glyph) != typography.font(.glyphSmall))
+        #expect(typography.font(.badge) != typography.font(.glyph))
+    }
+
+    @Test
+    func `theme exposes shadow recipes`() {
+        let theme = RetroTheme.retinaClassic
+        #expect(theme.shadows.groupedCard.blur == 2)
+        #expect(theme.shadows.groupedCard.opacity == 0.15)
+        #expect(theme.shadows.floatingPanel.blur == 8)
+        #expect(theme.shadows.sliderThumb.y == 1.5)
+        #expect(theme.shadows.toggleThumb.blur == 1)
+    }
+
+    @Test
     func `theme equality compares all subsystems`() {
         #expect(RetroTheme.retinaClassic == RetroTheme.retinaClassic)
     }

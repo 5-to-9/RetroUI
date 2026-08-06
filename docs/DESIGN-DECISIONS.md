@@ -46,3 +46,12 @@ This is a compatibility measure and should be re-verified when the system appear
 ## Product boundary
 
 The future music/live-radio app composes RetroUI but is not represented here. Playback controls, station/live indicators, album art, radio-specific materials, and product typography belong to that app, not this package.
+
+## SwiftUI controls vs. UIKit wrappers
+
+RetroUI ships one primary SwiftUI-native control for each interaction, plus an optional UIKit wrapper where precise native tracking or animation matters:
+
+- **Primary (use these):** `RetroToggleStyle` (`.toggleStyle(.retro)`), `RetroSlider`, `RetroSegmentedControl`, `RetroProgressView`, `RetroSearchField`.
+- **Opt-in wrappers (`RetroUIKit`):** `RetroSwitchControl`, `RetroSliderControl`. These wrap the underlying UIKit controls and exist only for the rare case where the native control's touch tracking or animation behavior is required. Prefer the SwiftUI control unless a specific tracking limitation is hit.
+
+The gallery shows both so the difference is easy to evaluate; the SwiftUI controls are the default choice.

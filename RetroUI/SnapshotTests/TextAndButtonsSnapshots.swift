@@ -10,7 +10,7 @@ struct TextAndButtonsSnapshots {
     func `plain rounded rect button renders`() {
         assertRetroSnapshot(
             Button("Button") {}
-                .buttonStyle(.retroPlain)
+                .buttonStyle(.retroRoundedRect)
                 .frame(width: 200)
                 .padding(16)
         )

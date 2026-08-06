@@ -35,6 +35,14 @@ xcodebuild test -workspace RetroUI/RetroUI.xcworkspace -scheme RetroUIExample \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
 ```
 
+> **Never run `tuist generate` from the repo root.** Always run it from inside
+> `RetroUI/` (the directory containing `Project.swift`). Running it from the
+> root writes stray `RetroUI.xcodeproj`/`Workspace.xcworkspace` artifacts at
+> the repo root that shadow the Swift Package (root `Package.swift`) — a stale
+> one made `xcodebuild -scheme RetroUI` resolve the outdated Tuist project
+> instead of the package. Delete any root-level `RetroUI.xcodeproj` and
+> `Workspace.xcworkspace` if they appear.
+
 ## Conventions
 
 - SwiftUI-first; UIKit wrappers (`RetroUIKit`) only where precise tracking/animation justifies them.

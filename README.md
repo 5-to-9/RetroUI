@@ -22,6 +22,31 @@ A reusable, SwiftUI-first **Retina Classic** design-system project: iOS 6 system
 
 Read `docs/DESIGN-DECISIONS.md`, then `docs/REFERENCE-CATALOG.md`, before implementation.
 
+## Installing RetroUI
+
+RetroUI is distributed as a Swift Package (the root `Package.swift`), while it
+is developed through the Tuist project in `RetroUI/`. Both build systems compile
+the same sources, including the `RetroUI` umbrella module.
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/niksawtschuk/RetroUI.git", from: "0.1.0")
+]
+```
+
+Add the product to your app target:
+
+```swift
+.product(name: "RetroUI", package: "RetroUI"),
+```
+
+A single `import RetroUI` re-exports every subsystem (`RetroTheme`,
+`RetroEffects`, `RetroStyles`, `RetroComponents`, `RetroUIKit`).
+
+Every host app must set `UIDesignRequiresCompatibility` to `true` in its
+Info.plist to disable iOS 26 Liquid Glass chrome. See
+`docs/DESIGN-DECISIONS.md`.
+
 ## Tuist project (`RetroUI/`)
 
 Generated from `RetroUI/Project.swift`. Targets:

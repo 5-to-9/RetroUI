@@ -93,7 +93,7 @@ public struct RetroListRow: View {
 
             if let badge {
                 Text(badge)
-                    .font(Font.custom("HelveticaNeue-Bold", size: 12))
+                    .font(theme.typography.font(.badge))
                     .foregroundStyle(theme.colors.text.inverse)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 3)
@@ -121,7 +121,7 @@ public struct RetroListRow: View {
             RetroDisclosureIndicator()
         case .checkmark:
             Image(systemName: "checkmark")
-                .font(.system(size: 14, weight: .semibold))
+                .font(theme.typography.font(.glyph))
                 .foregroundStyle(theme.colors.accent.blueBottom)
         }
     }

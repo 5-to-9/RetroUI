@@ -16,6 +16,7 @@ public struct RetroSlider: View {
     private let onEditingChanged: (Bool) -> Void
     private let leadingIcon: String?
     private let trailingIcon: String?
+    private let accessibilityLabel: String?
 
     @State private var isEditing = false
 
@@ -24,20 +25,22 @@ public struct RetroSlider: View {
         in bounds: ClosedRange<Double> = 0...1,
         onEditingChanged: @escaping (Bool) -> Void = { _ in },
         leadingIcon: String? = nil,
-        trailingIcon: String? = nil
+        trailingIcon: String? = nil,
+        accessibilityLabel: String? = nil
     ) {
         _value = value
         self.bounds = bounds
         self.onEditingChanged = onEditingChanged
         self.leadingIcon = leadingIcon
         self.trailingIcon = trailingIcon
+        self.accessibilityLabel = accessibilityLabel
     }
 
     public var body: some View {
         HStack(spacing: theme.metrics.spacing.sm) {
             if let leadingIcon {
                 Image(systemName: leadingIcon)
-                    .font(.system(size: 12, weight: .regular))
+                    .font(theme.typography.font(.glyphSmall))
                     .foregroundStyle(theme.colors.text.secondary)
                     .accessibilityHidden(true)
             }
@@ -75,13 +78,12 @@ public struct RetroSlider: View {
 
             if let trailingIcon {
                 Image(systemName: trailingIcon)
-                    .font(.system(size: 12, weight: .regular))
+                    .font(theme.typography.font(.glyphSmall))
                     .foregroundStyle(theme.colors.text.secondary)
                     .accessibilityHidden(true)
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("Slider")
         .accessibilityValue(Text(verbatim: String(format: "%.1f", value)))
         .accessibilityAdjustableAction { direction in
             let step = (bounds.upperBound - bounds.lowerBound) / 10
@@ -94,6 +96,7 @@ public struct RetroSlider: View {
                 break
             }
         }
+        .accessibilityLabelIfProvided(accessibilityLabel)
     }
 
     private var fractionValue: Double {
@@ -122,6 +125,20 @@ public struct RetroSlider: View {
 
     private var fillGradient: LinearGradient {
         theme.blueButtonGradient
+    }
+}
+
+private extension View {
+    /// Sets an accessibility label only when one is provided, so a library
+    /// default never announces untranslated text. VoiceOver users get a clear
+    /// label when callers pass one.
+    @ViewBuilder
+    func accessibilityLabelIfProvided(_ label: String?) -> some View {
+        if let label {
+            accessibilityLabel(label)
+        } else {
+            self
+        }
     }
 }
 

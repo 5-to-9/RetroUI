@@ -14,11 +14,17 @@ struct ControlsGallery: View {
     @State private var brightness = 0.6
     @State private var volume = 0.3
     @State private var selected = "Day"
+    @State private var mapSelection = "Map"
     @State private var query = ""
     @State private var uiVolume = 0.5
 
+    private static let mapSegments = [
+        RetroSegment(title: "Map", value: "Map"),
+        RetroSegment(title: "List", value: "List"),
+    ]
+
     var body: some View {
-        GalleryScreen("Controls") {
+        RetroScreen("Controls") {
             VStack(spacing: theme.metrics.spacing.groupGap) {
                 RetroGroupedSection(title: "Toggles") {
                     VStack(spacing: theme.metrics.spacing.xl) {
@@ -31,11 +37,14 @@ struct ControlsGallery: View {
                 }
 
                 RetroGroupedSection(title: "Segmented") {
-                    RetroSegmentedControl(selection: $selected, options: [
-                        ("Day", "Day"),
-                        ("Week", "Week"),
-                        ("Month", "Month"),
-                    ])
+                    VStack(spacing: theme.metrics.spacing.md) {
+                        RetroSegmentedControl(selection: $selected, options: [
+                            ("Day", "Day"),
+                            ("Week", "Week"),
+                            ("Month", "Month"),
+                        ])
+                        RetroSegmentedControl(selection: $mapSelection, segments: Self.mapSegments)
+                    }
                     .padding(theme.metrics.spacing.md)
                 }
 

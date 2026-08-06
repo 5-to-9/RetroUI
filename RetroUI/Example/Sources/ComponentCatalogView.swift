@@ -7,6 +7,7 @@ import RetroReference
 /// The gallery destinations reachable from the catalog root.
 enum CatalogDestination: Hashable {
     case bars
+    case scaffolds
     case rows
     case buttons
     case controls
@@ -41,6 +42,7 @@ public struct ComponentCatalogView: View {
             .navigationDestination(for: CatalogDestination.self) { destination in
                 switch destination {
                 case .bars: BarsGallery()
+                case .scaffolds: ScaffoldsGallery()
                 case .rows: RowsGallery()
                 case .buttons: ButtonsGallery()
                 case .controls: ControlsGallery()
@@ -61,6 +63,16 @@ public struct ComponentCatalogView: View {
                     subtitle: "Navigation bar, tab bar",
                     systemImage: "rectangle.topthird.inset.filled",
                     iconColor: .blue,
+                    accessory: .disclosure
+                )
+            }
+            RetroSeparator(inset: theme.metrics.spacing.rowHorizontal)
+            NavigationLink(value: CatalogDestination.scaffolds) {
+                RetroListRow(
+                    title: "Scaffolds & Layout",
+                    subtitle: "RetroScreen, auto separators, lazy rows",
+                    systemImage: "rectangle.on.rectangle",
+                    iconColor: .indigo,
                     accessory: .disclosure
                 )
             }

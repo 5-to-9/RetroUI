@@ -24,7 +24,7 @@ public struct RetroSliderThumb: View {
                 Circle()
                     .strokeBorder(Color.black.opacity(0.45), lineWidth: 1 / displayScale)
             }
-            .shadow(color: .black.opacity(0.35), radius: 2, y: 1.5)
+            .retroShadow(theme.shadows.sliderThumb)
             .accessibilityHidden(true)
     }
 }

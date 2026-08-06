@@ -53,4 +53,51 @@ struct SheetsSnapshots {
             .padding(16)
         )
     }
+
+    @Test
+    func `alert modifier presents over a dimmed backdrop`() {
+        assertRetroSnapshot(
+            ZStack {
+                RetroGroupedSection(title: "Behind") {
+                    RetroListRow(title: "Hidden", accessory: .disclosure)
+                }
+                .padding(16)
+            }
+            .frame(width: 320, height: 480)
+            .retroAlert(
+                title: "Turn On Location Services",
+                message: "Allow RetroUI to determine your location.",
+                isPresented: .constant(true),
+                buttons: [
+                    .init(title: "Settings") {},
+                    .init(title: "Cancel") {},
+                ]
+            ),
+            width: 320,
+            height: 480
+        )
+    }
+
+    @Test
+    func `action sheet modifier presents over a dimmed backdrop`() {
+        assertRetroSnapshot(
+            ZStack {
+                RetroGroupedSection(title: "Behind") {
+                    RetroListRow(title: "Hidden", accessory: .disclosure)
+                }
+                .padding(16)
+            }
+            .frame(width: 320, height: 480)
+            .retroActionSheet(
+                isPresented: .constant(true),
+                actions: [
+                    .init(title: "Delete Draft", style: .destructive) {},
+                    .init(title: "Save Draft", style: .normal) {},
+                ],
+                cancelTitle: "Cancel"
+            ),
+            width: 320,
+            height: 480
+        )
+    }
 }

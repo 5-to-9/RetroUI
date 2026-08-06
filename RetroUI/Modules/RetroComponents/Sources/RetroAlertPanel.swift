@@ -18,7 +18,7 @@ public struct RetroAlertPanel: View {
     }
 
     public struct Button: Identifiable {
-        public let id = UUID()
+        public let id: UUID
         public let title: String
         public var style: ButtonStyle
         public let action: () -> Void
@@ -29,6 +29,13 @@ public struct RetroAlertPanel: View {
         }
 
         public init(title: String, style: ButtonStyle = .standard, action: @escaping () -> Void) {
+            self.init(id: UUID(), title: title, style: style, action: action)
+        }
+
+        /// Creates a button with an explicit identity, so wrapping an existing
+        /// button (e.g. to attach dismissal) preserves its `ForEach` identity.
+        public init(id: UUID, title: String, style: ButtonStyle = .standard, action: @escaping () -> Void) {
+            self.id = id
             self.title = title
             self.style = style
             self.action = action
@@ -84,7 +91,7 @@ public struct RetroAlertPanel: View {
             RoundedRectangle(cornerRadius: theme.metrics.radius.alert, style: .continuous)
                 .strokeBorder(theme.colors.chrome.navigationStroke, lineWidth: theme.metrics.border.standard)
         }
-        .shadow(color: .black.opacity(0.4), radius: 8, y: 4)
+        .retroShadow(theme.shadows.floatingPanel)
     }
 
     private func alertButton(_ button: Button) -> some View {

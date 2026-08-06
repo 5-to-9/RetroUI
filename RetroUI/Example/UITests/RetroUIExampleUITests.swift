@@ -67,7 +67,7 @@ final class RetroUIExampleUITests: XCTestCase {
     func testCatalogLoads() {
         XCTAssertTrue(app.navigationBars.firstMatch.waitForExistence(timeout: 10))
         XCTAssertTrue(app.staticTexts["RetroUI"].waitForExistence(timeout: 5))
-        for row in ["Bars & Chrome", "Grouped Rows", "Buttons", "Controls", "Alerts & Sheets", "Media", "Settings (Reference)", "Music Player (Reference)"] {
+        for row in ["Bars & Chrome", "Scaffolds & Layout", "Grouped Rows", "Buttons", "Controls", "Alerts & Sheets", "Media", "Settings (Reference)", "Music Player (Reference)"] {
             XCTAssertTrue(app.staticTexts[row].exists, "Missing category \(row)")
         }
     }
@@ -79,7 +79,7 @@ final class RetroUIExampleUITests: XCTestCase {
     }
 
     func testEachGalleryOpens() {
-        for gallery in ["Bars & Chrome", "Grouped Rows", "Buttons", "Controls", "Alerts & Sheets", "Media", "Settings (Reference)", "Music Player (Reference)"] {
+        for gallery in ["Bars & Chrome", "Scaffolds & Layout", "Grouped Rows", "Buttons", "Controls", "Alerts & Sheets", "Media", "Settings (Reference)", "Music Player (Reference)"] {
             openGallery(gallery)
             XCTAssertTrue(app.buttons["Back"].firstMatch.exists, "Back button should exist in \(gallery)")
             popToRoot()
@@ -167,12 +167,55 @@ final class RetroUIExampleUITests: XCTestCase {
         XCTAssertNotEqual(before, after, "Dragging the brushed-metal slider should change its value")
     }
 
-    func testActionSheetButtonsExist() {
+    func testRetroActionSheetPresentsAndCancels() {
         openGallery("Alerts & Sheets")
+        let present = app.buttons["retro.presentSheet"]
+        scrollTo(present)
+        present.tap()
         let delete = app.buttons["Delete Draft"]
-        scrollTo(delete)
-        delete.tap()
-        XCTAssertTrue(app.buttons["Cancel"].exists, "Cancel button should exist")
+        XCTAssertTrue(delete.waitForExistence(timeout: 5), "Action sheet should present with its actions")
+        let cancel = app.buttons["Cancel"]
+        XCTAssertTrue(cancel.exists, "Cancel button should exist on the presented sheet")
+        cancel.tap()
+        XCTAssertFalse(delete.exists, "Action sheet should dismiss after Cancel")
+    }
+
+    func testRetroActionSheetActionDismisses() {
+        openGallery("Alerts & Sheets")
+        let present = app.buttons["retro.presentSheet"]
+        scrollTo(present)
+        present.tap()
+        let save = app.buttons["Save Draft"]
+        XCTAssertTrue(save.waitForExistence(timeout: 5), "Action sheet should present with its actions")
+        save.tap()
+        XCTAssertFalse(app.buttons["Save Draft"].exists, "Action sheet should dismiss after a non-cancel action")
+    }
+
+    func testRetroAlertPresentsAndDismisses() {
+        openGallery("Alerts & Sheets")
+        let present = app.buttons["retro.presentAlert"]
+        scrollTo(present)
+        present.tap()
+        XCTAssertTrue(app.staticTexts["Turn On Location Services"].waitForExistence(timeout: 5), "Alert should present")
+        app.buttons["Cancel"].tap()
+        XCTAssertFalse(app.staticTexts["Turn On Location Services"].exists, "Alert should dismiss after Cancel")
+    }
+
+    func testRetroPresentationsWorkSequentially() {
+        openGallery("Alerts & Sheets")
+        let presentAlert = app.buttons["retro.presentAlert"]
+        let presentSheet = app.buttons["retro.presentSheet"]
+        scrollTo(presentAlert)
+
+        presentAlert.tap()
+        XCTAssertTrue(app.staticTexts["Turn On Location Services"].waitForExistence(timeout: 5), "Alert should present")
+        app.buttons["Cancel"].tap()
+        XCTAssertFalse(app.staticTexts["Turn On Location Services"].exists, "Alert should dismiss after Cancel")
+
+        presentSheet.tap()
+        XCTAssertTrue(app.buttons["Save Draft"].waitForExistence(timeout: 5), "Sheet should present after the alert")
+        app.buttons["Cancel"].tap()
+        XCTAssertFalse(app.buttons["Save Draft"].exists, "Sheet should dismiss after Cancel")
     }
 
     func testTextFieldAcceptsText() {

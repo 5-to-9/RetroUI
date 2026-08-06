@@ -81,6 +81,27 @@ let project = Project(
         ]),
         libraryTestTarget(name: "RetroUIKit", dependencies: [.target(name: "RetroUIKit")]),
 
+        // Public umbrella: `import RetroUI` re-exports the five modules. Its
+        // DocC catalog lives beside RetroUI.swift for the Swift Package build
+        // only, so this target globs just the Swift source, not `.docc`.
+        .target(
+            name: "RetroUI",
+            destinations: .iOS,
+            product: .framework,
+            bundleId: "com.sawtschuk.retroui.retroui",
+            deploymentTargets: minimumDeploymentTarget,
+            infoPlist: .default,
+            sources: ["Modules/RetroUI/Sources/RetroUI.swift"],
+            dependencies: [
+                .target(name: "RetroTheme"),
+                .target(name: "RetroEffects"),
+                .target(name: "RetroStyles"),
+                .target(name: "RetroComponents"),
+                .target(name: "RetroUIKit"),
+            ],
+            settings: settings()
+        ),
+
         // Full-screen example composables that replicate the Martin Nobel
         // reference screenshots. Library-pure: this module only composes
         // RetroTheme/Effects/Styles/Components and holds no new design tokens.

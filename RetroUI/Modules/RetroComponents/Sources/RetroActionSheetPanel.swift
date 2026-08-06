@@ -22,7 +22,7 @@ public struct RetroActionSheetPanel: View {
     }
 
     public struct Action: Identifiable {
-        public let id = UUID()
+        public let id: UUID
         public let title: String
         public var style: ActionStyle
         public let action: () -> Void
@@ -34,6 +34,13 @@ public struct RetroActionSheetPanel: View {
         }
 
         public init(title: String, style: ActionStyle = .normal, action: @escaping () -> Void) {
+            self.init(id: UUID(), title: title, style: style, action: action)
+        }
+
+        /// Creates an action with an explicit identity, so wrapping an existing
+        /// action (e.g. to attach dismissal) preserves its `ForEach` identity.
+        public init(id: UUID, title: String, style: ActionStyle = .normal, action: @escaping () -> Void) {
+            self.id = id
             self.title = title
             self.style = style
             self.action = action
@@ -46,7 +53,7 @@ public struct RetroActionSheetPanel: View {
             cancelButton
         }
         .frame(maxWidth: theme.metrics.size.alertMaximumWidth)
-        .shadow(color: .black.opacity(0.4), radius: 8, y: 4)
+        .retroShadow(theme.shadows.floatingPanel)
     }
 
     private var panel: some View {

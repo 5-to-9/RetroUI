@@ -72,7 +72,7 @@ public struct RetroIconWell: View {
             }
             .overlay {
                 Image(systemName: systemImage)
-                    .font(.system(size: 14, weight: .semibold))
+                    .font(theme.typography.font(.glyph))
                     .foregroundStyle(glyphColor)
             }
             .clipShape(RoundedRectangle(cornerRadius: theme.metrics.radius.sm, style: .continuous))

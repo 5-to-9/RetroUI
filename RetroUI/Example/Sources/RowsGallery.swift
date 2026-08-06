@@ -9,7 +9,7 @@ struct RowsGallery: View {
     @State private var isSelected = false
 
     var body: some View {
-        GalleryScreen("Grouped Rows") {
+        RetroScreen("Grouped Rows") {
             VStack(spacing: theme.metrics.spacing.groupGap) {
                 RetroGroupedSection(title: "Profile") {
                     RetroListRow(title: "Name", value: "Jane Appleseed")

@@ -12,7 +12,7 @@ public struct RetroAddButtonStyle: ButtonStyle {
 
     public func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(.system(size: 18, weight: .semibold))
+            .font(theme.typography.font(.controlGlyph))
             .foregroundStyle(theme.colors.text.inverse)
             .frame(width: theme.metrics.size.iconWell, height: theme.metrics.size.iconWell)
             .background {

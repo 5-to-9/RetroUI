@@ -9,9 +9,11 @@ public struct RetroProgressView: View {
     @Environment(\.displayScale) private var displayScale
 
     public var value: Double
+    private let accessibilityLabel: String?
 
-    public init(value: Double) {
+    public init(value: Double, accessibilityLabel: String? = nil) {
         self.value = value
+        self.accessibilityLabel = accessibilityLabel
     }
 
     public var body: some View {
@@ -45,8 +47,21 @@ public struct RetroProgressView: View {
             .frame(maxHeight: .infinity)
         }
         .frame(height: theme.metrics.size.progressTrackHeight)
-        .accessibilityLabel("Progress")
+        .accessibilityLabelIfProvided(accessibilityLabel)
         .accessibilityValue(Text(verbatim: "\(Int(min(max(value, 0), 1) * 100)) percent"))
+    }
+}
+
+private extension View {
+    /// Sets an accessibility label only when one is provided, so a library
+    /// default never announces untranslated text.
+    @ViewBuilder
+    func accessibilityLabelIfProvided(_ label: String?) -> some View {
+        if let label {
+            accessibilityLabel(label)
+        } else {
+            self
+        }
     }
 }
 

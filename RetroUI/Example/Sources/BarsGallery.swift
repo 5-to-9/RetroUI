@@ -8,7 +8,7 @@ struct BarsGallery: View {
     @Environment(\.retroTheme) private var theme
 
     var body: some View {
-        GalleryScreen("Bars & Chrome") {
+        RetroScreen("Bars & Chrome") {
             VStack(spacing: theme.metrics.spacing.groupGap) {
                 RetroGroupedSection(title: "Navigation Bar") {
                     RetroListRow(title: "General", systemImage: "gear", iconColor: .gray, accessory: .disclosure)

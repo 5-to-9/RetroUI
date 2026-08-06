@@ -2,30 +2,84 @@ import SwiftUI
 import RetroTheme
 import RetroEffects
 
+/// A single segment of a ``RetroSegmentedControl``.
+///
+/// Pass stable `id` values (or hoist the segment list to a constant) so the
+/// control keeps segment identity across parent re-renders.
+public struct RetroSegment<Value: Hashable>: Identifiable {
+    public let id: UUID
+    public let title: String
+    public let value: Value
+
+    public init(id: UUID = UUID(), title: String, value: Value) {
+        self.id = id
+        self.title = title
+        self.value = value
+    }
+}
+
 /// The Retina Classic segmented control: a metal track with equal-width
-/// segments; the selected segment wears the blue glossy well.
+/// segments; the selected segment wears the dark charcoal well.
 ///
 /// SwiftUI does not allow conforming to `PickerStyle` from library code, so
-/// this is a custom control with a selection binding.
+/// this is a custom control with a selection binding instead of a `Picker`.
+///
+/// ```swift
+/// RetroSegmentedControl(selection: $selected, options: [
+///     ("Day", "Day"),
+///     ("Week", "Week"),
+///     ("Month", "Month"),
+/// ])
+/// ```
 public struct RetroSegmentedControl<Selection: Hashable>: View {
     @Environment(\.retroTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.displayScale) private var displayScale
 
     @Binding private var selection: Selection
-    private let segments: [Segment<Selection>]
+    private let elements: [Element]
 
+    /// A segment paired with its render identity. The tuple initializer keys
+    /// by position (stable for a fixed option list); the explicit-segments
+    /// initializer keys by the caller-supplied ``RetroSegment`` id.
+    private struct Element: Identifiable {
+        let id: AnyHashable
+        let segment: RetroSegment<Selection>
+        let isLast: Bool
+    }
+
+    /// Creates a control from labeled `(title, value)` pairs. Segment identity
+    /// is positional, matching a fixed option list.
     public init(selection: Binding<Selection>, options: [(title: String, value: Selection)]) {
         _selection = selection
-        segments = options.enumerated().map { index, option in
-            Segment(id: index, title: option.title, value: option.value)
+        let optionCount = options.count
+        elements = options.enumerated().map { index, option in
+            Element(
+                id: AnyHashable(index),
+                segment: RetroSegment(title: option.title, value: option.value),
+                isLast: index == optionCount - 1
+            )
+        }
+    }
+
+    /// Creates a control from ``RetroSegment`` values, honoring each segment's
+    /// supplied identity.
+    public init(selection: Binding<Selection>, segments: [RetroSegment<Selection>]) {
+        _selection = selection
+        let segmentCount = segments.count
+        elements = segments.enumerated().map { index, segment in
+            Element(
+                id: AnyHashable(segment.id),
+                segment: segment,
+                isLast: index == segmentCount - 1
+            )
         }
     }
 
     public var body: some View {
         HStack(spacing: 0) {
-            ForEach(segments) { segment in
-                segmentView(segment)
+            ForEach(elements) { element in
+                segmentView(element)
             }
         }
         .background {
@@ -40,31 +94,31 @@ public struct RetroSegmentedControl<Selection: Hashable>: View {
         .padding(.horizontal, theme.metrics.border.standard)
     }
 
-    private func segmentView(_ segment: Segment<Selection>) -> some View {
-        let isSelected = segment.value == selection
-        return ZStack {
-            if isSelected {
-                selectedWell
-            }
-            Text(segment.title)
-                .font(theme.typography.font(.buttonLabel))
-                .foregroundStyle(isSelected ? theme.colors.text.inverse : theme.colors.text.primary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.7)
-                .padding(.horizontal, theme.metrics.spacing.sm)
-        }
-        .frame(maxWidth: .infinity)
-        .frame(height: theme.metrics.size.segmentedControlHeight)
-        .contentShape(Rectangle())
-        .onTapGesture {
+    private func segmentView(_ element: Element) -> some View {
+        let isSelected = element.segment.value == selection
+        return Button {
             withAnimation(.retro(.easeInOut(duration: theme.motion.standardDuration), reduceMotion: reduceMotion)) {
-                selection = segment.value
+                selection = element.segment.value
             }
+        } label: {
+            ZStack {
+                if isSelected {
+                    selectedWell
+                }
+                Text(element.segment.title)
+                    .font(theme.typography.font(.buttonLabel))
+                    .foregroundStyle(isSelected ? theme.colors.text.inverse : theme.colors.text.primary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, theme.metrics.spacing.sm)
+            }
+            .frame(maxWidth: .infinity)
+            .frame(height: theme.metrics.size.segmentedControlHeight)
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : [.isButton])
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isSelected ? [.isSelected] : [])
         .overlay(alignment: .trailing) {
-            if segment.id != segments.count - 1 {
+            if !element.isLast {
                 Rectangle()
                     .fill(theme.colors.border.separator)
                     .frame(width: 1 / displayScale)
@@ -85,12 +139,6 @@ public struct RetroSegmentedControl<Selection: Hashable>: View {
     private var metalTrack: LinearGradient {
         theme.segmentTrackGradient
     }
-}
-
-private struct Segment<Selection: Hashable>: Identifiable {
-    let id: Int
-    let title: String
-    let value: Selection
 }
 
 #Preview {

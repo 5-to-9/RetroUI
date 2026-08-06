@@ -43,7 +43,7 @@ public struct RetroGroupedCard<Content: View>: View {
                     .strokeBorder(theme.colors.border.groupedOuter, lineWidth: theme.metrics.border.standard)
                     .allowsHitTesting(false)
             }
-            .shadow(color: .black.opacity(0.15), radius: 2, y: 1)
+            .retroShadow(theme.shadows.groupedCard)
     }
 }
 

@@ -388,6 +388,41 @@
       "lineHeight": 16,
       "color": "{color.text.secondary}"
     },
+    "glyph": {
+      "family": "system",
+      "size": 14,
+      "weight": "semibold",
+      "scales": false
+    },
+    "glyphSecondary": {
+      "family": "system",
+      "size": 14,
+      "weight": "regular",
+      "scales": false
+    },
+    "glyphSmall": {
+      "family": "system",
+      "size": 12,
+      "weight": "regular",
+      "scales": false
+    },
+    "controlGlyph": {
+      "family": "system",
+      "size": 18,
+      "weight": "semibold",
+      "scales": false
+    },
+    "controlCaption": {
+      "family": "system",
+      "size": 10,
+      "weight": "bold",
+      "scales": false
+    },
+    "badge": {
+      "family": "HelveticaNeue-Bold",
+      "size": 12,
+      "scales": false
+    },
     "dynamicType": {
       "enabled": true,
       "minimumScaleFactor": 0.75,
@@ -451,7 +486,8 @@
       "blur": 0
     },
     "groupedCard": {
-      "color": "#00000026",
+      "color": "#000000",
+      "opacity": 0.15,
       "x": 0,
       "y": 1,
       "blur": 2,
@@ -463,6 +499,27 @@
       "y": 1,
       "blur": 2,
       "spread": 0
+    },
+    "floatingPanel": {
+      "color": "#000000",
+      "opacity": 0.4,
+      "x": 0,
+      "y": 4,
+      "blur": 8
+    },
+    "sliderThumb": {
+      "color": "#000000",
+      "opacity": 0.35,
+      "x": 0,
+      "y": 1.5,
+      "blur": 2
+    },
+    "toggleThumb": {
+      "color": "#000000",
+      "opacity": 0.22,
+      "x": 0,
+      "y": 1,
+      "blur": 1
     },
     "insetTrack": {
       "color": "#00000080",
