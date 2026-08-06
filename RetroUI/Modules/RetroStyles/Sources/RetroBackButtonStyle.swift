@@ -42,6 +42,9 @@ public struct RetroBackButtonStyle: ButtonStyle {
         configuration.label
             .font(theme.typography.font(.buttonLabel))
             .foregroundStyle(theme.colors.text.inverse)
+            // Back buttons are fixed-size: never let a constrained bar layout
+            // (e.g. an offscreen toolbar capture) truncate the label.
+            .fixedSize(horizontal: true, vertical: false)
             .padding(.horizontal, theme.metrics.spacing.lg)
             .frame(height: theme.metrics.size.barButtonMinimumHeight)
             .background {
