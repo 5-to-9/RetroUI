@@ -28,6 +28,21 @@ Shipping assets are allowed and expected where an original resizable image produ
 
 The first required original recreations are listed in `docs/ASSET-RECREATION-BACKLOG.md`.
 
+## Liquid Glass opt-out
+
+iOS 26 introduced Liquid Glass as the system-wide design language. RetroUI reproduces the pre-iOS 7 aesthetic, so Liquid Glass system chrome (navigation bars, tab bars, toolbars, sheets, keyboards, controls) must be disabled.
+
+Apple's sanctioned mechanism is the `UIDesignRequiresCompatibility` Info.plist key:
+
+```xml
+<key>UIDesignRequiresCompatibility</key>
+<true/>
+```
+
+Set it to `true` in every host app that adopts RetroUI. There is no public runtime API to toggle it, so the opt-out is unconditional and app-wide by design. The example app (`RetroUIExample`) already sets this key; the Tuist project comment marks it as a consumer requirement.
+
+This is a compatibility measure and should be re-verified when the system appearance evolves: if Apple changes or removes the key, evaluate whether RetroUI's own chrome is sufficient or whether the system surfaces need explicit materials.
+
 ## Product boundary
 
 The future music/live-radio app composes RetroUI but is not represented here. Playback controls, station/live indicators, album art, radio-specific materials, and product typography belong to that app, not this package.

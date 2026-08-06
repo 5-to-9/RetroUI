@@ -1,0 +1,8 @@
+[tools]
+tuist = "4.141.0"
+
+# tuist generate opens Xcode by default; default it to off so regenerating
+# (e.g. after adding source files) doesn't keep popping up Xcode.
+# Use `tuist generate --open` explicitly when you do want it.
+[env]
+TUIST_GENERATE_OPEN = "false"

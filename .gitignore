@@ -1,7 +1,46 @@
-# Local Xcode and Swift build products
+### macOS ###
 .DS_Store
-.build/
+.AppleDouble
+.LSOverride
+
+### Xcode ###
+xcuserdata/
+*.xcscmblueprint
+*.xccheckout
+build/
 DerivedData/
+*.moved-aside
+*.pbxuser
+!default.pbxuser
+*.mode1v3
+!default.mode1v3
+*.mode2v3
+!default.mode2v3
+*.perspectivev3
+!default.perspectivev3
+
+### Xcode generated projects/workspaces (Tuist) ###
+*.xcodeproj
+*.xcworkspace
+
+### Tuist ###
+Derived/
+RetroUI/Derived/
+RetroUI/Tuist/.build
+RetroUI/Tuist/ProjectDescriptionHelpers/.build
+
+### Swift Package Manager ###
+.build/
+
+### Ruby / Bundler ###
+/.bundle/
+/vendor/
+
+### iOS artifacts ###
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.xcarchive
 
 # Never add an extracted Apple SDK/firmware asset dump.
 ExtractedAppleAssets/

@@ -18,5 +18,52 @@ A reusable, SwiftUI-first **Retina Classic** design-system project: iOS 6 system
 - `docs/` — decisions, implementation boundaries, image catalogue, and asset backlog.
 - `Assets/` — intentionally empty shipping-asset locations, ready for original recreations.
 - `scripts/` — repeatable reference-image fetcher.
+- `RetroUI/` — the Tuist project: library modules + launchable example app.
 
 Read `docs/DESIGN-DECISIONS.md`, then `docs/REFERENCE-CATALOG.md`, before implementation.
+
+## Tuist project (`RetroUI/`)
+
+Generated from `RetroUI/Project.swift`. Targets:
+
+- **Library modules** (dynamic frameworks under `RetroUI/Modules/`):
+  - `RetroTheme` — semantic tokens: colors, metrics, typography, texture, motion + `retroTheme(...)` environment.
+  - `RetroEffects` — rendering primitives: gloss, bevel, inner shadow, deterministic noise, linen background.
+  - `RetroStyles` — `RetroButtonStyle`, `RetroBarButtonStyle`, `RetroToggleStyle`, `RetroSlider`.
+  - `RetroComponents` — navigation/tab-bar chrome, grouped cards, list rows, icon wells, disclosure, segmented control, search field.
+  - `RetroUIKit` — `UIViewRepresentable` wrappers (`RetroSwitchControl`, `RetroSliderControl`) for the controls that need native tracking.
+- **`RetroUIExample` app** (`RetroUI/Example/`) — a launchable host whose `ComponentCatalogView` renders every component live; each component also ships its own `#Preview` for the Xcode canvas.
+- Each module has an XCTest target with smoke tests (deterministic-noise, token, constructibility checks).
+
+## Toolchain and setup
+
+Pinned via `mise` (`mise.toml`): `tuist = "4.141.0"`. Xcode is pinned in `.xcode-version`.
+
+```sh
+mise install                 # install the pinned toolchain (first clone only)
+mise exec -- tuist install   # resolve SPM deps (RetroUI/Tuist/Package.swift)
+mise exec -- tuist generate --no-open  # (re)generate the workspace after Project.swift changes
+mise exec -- tuist generate --open     # generate and open in Xcode (opt-in)
+```
+
+`tuist generate` opens Xcode by default, so the standard command uses `--no-open`
+(also defaulted via `TUIST_GENERATE_OPEN=false` in `mise.toml`). Pass `--open` only
+when you want it.
+
+`*.xcodeproj` / `*.xcworkspace` are generated and gitignored — commit `Project.swift` and friends, not the generated projects.
+
+Build and test:
+
+```sh
+xcodebuild -workspace RetroUI/RetroUI.xcworkspace -scheme RetroUIExample \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
+
+xcodebuild test -workspace RetroUI/RetroUI.xcworkspace -scheme RetroUIExample \
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro'
+```
+
+No third-party dependencies are declared yet; add approved packages to `RetroUI/Tuist/Package.swift` and reference them with `.external(name:)`.
+
+### iOS 26 Liquid Glass
+
+RetroUI reproduces the pre-iOS 7 aesthetic, so iOS 26 Liquid Glass system chrome must be disabled in every host app. Set `UIDesignRequiresCompatibility` to `true` in the app's Info.plist (the example app already does). There is no runtime API — the opt-out is app-wide and unconditional. See `docs/DESIGN-DECISIONS.md`.
