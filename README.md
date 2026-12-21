@@ -74,7 +74,7 @@ Generated from `RetroUI/Project.swift`. Targets:
 
 - **Library modules** (dynamic frameworks under `RetroUI/Modules/`):
   - `RetroTheme` — semantic tokens: colors, metrics, typography, texture, motion + `retroTheme(...)` environment.
-  - `RetroEffects` — rendering primitives: gloss, bevel, inner shadow, deterministic noise, linen background.
+  - `RetroEffects` — rendering primitives: gloss, bevel, inner shadow, deterministic noise, linen background, opt-in surface reflections.
   - `RetroStyles` — `RetroButtonStyle`, `RetroBarButtonStyle`, `RetroToggleStyle`, `RetroSlider`.
   - `RetroComponents` — navigation/tab-bar chrome, grouped cards, list rows, icon wells, disclosure, segmented control, search field.
   - `RetroUIKit` — `UIViewRepresentable` wrappers (`RetroSwitchControl`, `RetroSliderControl`) for the controls that need native tracking.
@@ -200,3 +200,8 @@ inset retains the standard small indentation; zero aligns titles with card
 edges. Keep side-safe areas clear of interactive content even when painting
 the navigation material under them. The host owns column count and when to
 stack controls, including at accessibility text sizes.
+
+
+### Optional surface reflections
+
+Inject a stable `RetroLightSource` with `.retroLightSource(source)` on a container. Set its `tilt` to a normalized screen-space point (positive right/down), or nil for the original static finish. The host owns input, sampling and lifecycle. Existing gloss and slider thumbs respond automatically. For custom surfaces, use `.retroReflection(.brushedMetal)`, `.turnedMetal`, `.glass` or `.gloss` **before** clipping. Reduce Motion suppresses the effect. The Media gallery shows fixed examples.

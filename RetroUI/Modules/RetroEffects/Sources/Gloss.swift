@@ -24,6 +24,7 @@ public struct RetroGloss: ViewModifier {
             )
             .allowsHitTesting(false)
         }
+        .retroReflection(.gloss)
     }
 }
 

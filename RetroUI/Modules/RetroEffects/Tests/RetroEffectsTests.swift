@@ -76,3 +76,13 @@ struct RetroEffectsTests {
         return data
     }
 }
+
+@Test func `specular highlights move with the source and stay bounded`() {
+    let left = RetroHighlight(.brushedMetal, tilt: CGPoint(x: -1, y: 0))
+    let right = RetroHighlight(.brushedMetal, tilt: CGPoint(x: 1, y: 0))
+    #expect(left.center.x < right.center.x)
+    #expect(left.center.y == right.center.y)
+    let invalid = RetroHighlight(.glass, tilt: CGPoint(x: CGFloat.nan, y: CGFloat.infinity))
+    #expect(invalid.center == RetroHighlight(.glass, tilt: .zero).center)
+    #expect(invalid.peak < RetroHighlight(.glass, tilt: CGPoint(x: 1, y: 0)).peak)
+}

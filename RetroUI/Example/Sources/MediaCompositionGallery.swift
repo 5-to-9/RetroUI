@@ -1,5 +1,6 @@
 import SwiftUI
 import RetroTheme
+import RetroEffects
 import RetroStyles
 import RetroComponents
 
@@ -49,6 +50,20 @@ struct MediaCompositionGallery: View {
                         }
                         .buttonStyle(.retroRoundedRect)
                         Spacer(minLength: 0)
+                    }
+                    .padding(theme.metrics.spacing.md)
+                }
+
+                RetroGroupedSection(title: "Material reflections") {
+                    HStack {
+                        ForEach([-0.5, 0.0, 0.5], id: \.self) { x in
+                            VStack {
+                                RetroSliderThumb(size: 44)
+                                Color.gray.retroReflection(.brushedMetal)
+                                    .frame(height: theme.metrics.size.groupedRowMinimumHeight)
+                            }
+                            .retroLightSource(RetroLightSource(tilt: CGPoint(x: x, y: 0)))
+                        }
                     }
                     .padding(theme.metrics.spacing.md)
                 }

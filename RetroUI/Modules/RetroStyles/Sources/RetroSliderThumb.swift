@@ -19,6 +19,7 @@ public struct RetroSliderThumb: View {
             .resizable()
             .interpolation(.none)
             .frame(width: size, height: size)
+            .retroReflection(.turnedMetal)
             .clipShape(Circle())
             .overlay {
                 Circle()
