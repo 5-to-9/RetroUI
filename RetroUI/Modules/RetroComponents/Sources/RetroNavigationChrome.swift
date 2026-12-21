@@ -72,6 +72,13 @@ public struct RetroNavigationBarModifier: ViewModifier {
     public var title: String
     public var showsBackButton: Bool
 
+    private var customTitle: AnyView?
+
+    init(title: String, showsBackButton: Bool, customTitle: AnyView?) {
+        self.init(title: title, showsBackButton: showsBackButton)
+        self.customTitle = customTitle
+    }
+
     public init(title: String, showsBackButton: Bool) {
         self.title = title
         self.showsBackButton = showsBackButton
@@ -82,7 +89,7 @@ public struct RetroNavigationBarModifier: ViewModifier {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .principal) {
-                    RetroNavigationTitle(title)
+                    if let customTitle { customTitle } else { RetroNavigationTitle(title) }
                 }
                 if showsBackButton {
                     ToolbarItem(placement: .topBarLeading) {

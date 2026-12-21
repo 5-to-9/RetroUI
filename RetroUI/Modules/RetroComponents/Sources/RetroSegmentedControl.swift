@@ -10,11 +10,13 @@ public struct RetroSegment<Value: Hashable>: Identifiable {
     public let id: UUID
     public let title: String
     public let value: Value
+    public let accessibilityLabel: String?
 
-    public init(id: UUID = UUID(), title: String, value: Value) {
+    public init(id: UUID = UUID(), title: String, value: Value, accessibilityLabel: String? = nil) {
         self.id = id
         self.title = title
         self.value = value
+        self.accessibilityLabel = accessibilityLabel
     }
 }
 
@@ -77,6 +79,47 @@ public struct RetroSegmentedControl<Selection: Hashable>: View {
     }
 
     public var body: some View {
+        if theme.usesPinstripes {
+            pinstripeSegments
+        } else {
+            standardSegments
+        }
+    }
+
+    private var pinstripeSegments: some View {
+        let shape = RoundedRectangle(cornerRadius: theme.metrics.radius.md)
+        return HStack(spacing: 0) {
+            ForEach(elements) { element in
+                let segment = element.segment
+                let selected = selection == segment.value
+                Button {
+                    selection = segment.value
+                } label: {
+                    Text(segment.title)
+                        .font(theme.segmentFont)
+                        .multilineTextAlignment(.center)
+                        .foregroundStyle(selected ? theme.colors.text.inverse : theme.colors.text.primary)
+                        .padding(.vertical, theme.metrics.spacing.xs)
+                        .frame(minWidth: theme.metrics.size.minimumHitTarget, maxWidth: .infinity,
+                               minHeight: theme.metrics.size.minimumHitTarget)
+                        .background(theme.beveledSegment(selected: selected))
+                        .overlay(alignment: .trailing) {
+                            if !element.isLast {
+                                theme.segmentEdge.frame(width: theme.metrics.border.standard)
+                            }
+                        }
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(segment.accessibilityLabel ?? segment.title)
+                .accessibilityAddTraits(selected ? [.isSelected] : [])
+            }
+        }
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(theme.segmentEdge, lineWidth: theme.metrics.border.standard))
+    }
+
+    private var standardSegments: some View {
         HStack(spacing: 0) {
             ForEach(elements) { element in
                 segmentView(element)
@@ -116,6 +159,7 @@ public struct RetroSegmentedControl<Selection: Hashable>: View {
             .frame(height: theme.metrics.size.segmentedControlHeight)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(element.segment.accessibilityLabel ?? element.segment.title)
         .accessibilityAddTraits(isSelected ? [.isSelected] : [])
         .overlay(alignment: .trailing) {
             if !element.isLast {

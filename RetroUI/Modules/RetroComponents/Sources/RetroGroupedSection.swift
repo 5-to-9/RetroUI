@@ -60,12 +60,12 @@ public struct RetroGroupedSection<Content: View>: View {
     }
 
     public var body: some View {
-        VStack(alignment: .leading, spacing: theme.metrics.spacing.xs) {
+        VStack(alignment: .leading, spacing: theme.usesPinstripes ? theme.metrics.spacing.sm : theme.metrics.spacing.xs) {
             if let title {
                 Text(title)
-                    .font(theme.typography.font(.sectionHeader))
+                    .font(theme.sectionFont)
                     .foregroundStyle(theme.colors.text.secondary)
-                    .padding(.leading, theme.metrics.spacing.sm)
+                    .padding(.leading, theme.metrics.spacing.sectionTitleInset ?? theme.metrics.spacing.sm)
                     .textCase(nil)
             }
             RetroGroupedCard { content }

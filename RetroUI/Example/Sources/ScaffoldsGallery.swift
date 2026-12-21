@@ -5,11 +5,18 @@ import RetroComponents
 /// Scaffolds & layout gallery: `RetroScreen` chrome, auto-separated rows,
 /// overridden separator insets, and the data-driven lazy variant.
 struct ScaffoldsGallery: View {
+    @State private var selection = 0
     @Environment(\.retroTheme) private var theme
 
     var body: some View {
         RetroScreen("Scaffolds") {
+            Text("Full-width scrolling header")
+                .padding(theme.metrics.spacing.md)
+                .frame(maxWidth: .infinity)
+                .background(.thinMaterial)
+        } content: {
             VStack(spacing: theme.metrics.spacing.groupGap) {
+                RetroSegmentedControl(selection: $selection, options: [("All", 0), ("Favorites", 1)])
                 RetroGroupedSection(title: "Auto Separators") {
                     RetroRows {
                         RetroListRow(title: "No icon", value: "inset 0")
@@ -36,6 +43,7 @@ struct ScaffoldsGallery: View {
                 }
             }
         }
+        .retroTheme(.pinstripeClassic)
     }
 }
 

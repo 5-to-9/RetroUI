@@ -35,6 +35,8 @@ public extension RetroMetrics {
         public var lg: CGFloat
         public var xl: CGFloat
         public var xxl: CGFloat
+        /// Extra indentation relative to the card, not the window.
+        public var sectionTitleInset: CGFloat?
         public var screenHorizontal: CGFloat
         public var groupGap: CGFloat
         public var rowHorizontal: CGFloat

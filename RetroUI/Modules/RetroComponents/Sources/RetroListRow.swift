@@ -45,6 +45,7 @@ public struct RetroListRow: View {
         case none
         case disclosure
         case checkmark
+        case externalLink
     }
 
     public var body: some View {
@@ -73,12 +74,12 @@ public struct RetroListRow: View {
                 Text(title)
                     .font(theme.typography.font(.rowTitle))
                     .foregroundStyle(theme.colors.text.primary)
-                    .lineLimit(1)
+                    .lineLimit(theme.usesPinstripes ? nil : 1)
                 if let subtitle {
                     Text(subtitle)
                         .font(theme.typography.font(.caption))
                         .foregroundStyle(theme.colors.text.secondary)
-                        .lineLimit(1)
+                        .lineLimit(theme.usesPinstripes ? nil : 1)
                 }
             }
 
@@ -88,7 +89,7 @@ public struct RetroListRow: View {
                 Text(value)
                     .font(theme.typography.font(.rowValue))
                     .foregroundStyle(theme.colors.text.link)
-                    .lineLimit(1)
+                    .lineLimit(theme.usesPinstripes ? nil : 1)
             }
 
             if let badge {
@@ -119,6 +120,11 @@ public struct RetroListRow: View {
             EmptyView()
         case .disclosure:
             RetroDisclosureIndicator()
+        case .externalLink:
+            Image(systemName: "arrow.up.right")
+                .font(theme.typography.font(.glyphSecondary))
+                .foregroundStyle(theme.colors.text.secondary)
+                .accessibilityHidden(true)
         case .checkmark:
             Image(systemName: "checkmark")
                 .font(theme.typography.font(.glyph))

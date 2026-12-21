@@ -20,6 +20,16 @@ final class RetroUIExampleUITests: XCTestCase {
         app = nil
     }
 
+    func testPinstripeSelectionAndBack() {
+        openGallery("Scaffolds & Layout")
+        let favorite = app.buttons["Favorites"]
+        XCTAssertTrue(favorite.waitForExistence(timeout: 5))
+        favorite.tap()
+        XCTAssertTrue(favorite.isSelected)
+        XCTAssertFalse(app.buttons["All"].isSelected)
+        popToRoot()
+    }
+
     // MARK: - Helpers
 
     /// Scrolls until `element` is on screen and hittable, waiting for the

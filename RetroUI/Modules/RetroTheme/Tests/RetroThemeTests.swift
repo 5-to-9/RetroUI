@@ -6,6 +6,15 @@ import UIKit
 @Suite("RetroTheme")
 struct RetroThemeTests {
     @Test
+    func `safe width bounds content without mutating the base theme`() {
+        let base = RetroTheme.pinstripeClassic
+        let tablet = base.fittingScreen(width: 1360, maximumContentWidth: 1120, minimumGutter: 24)
+        #expect(tablet.metrics.spacing.screenHorizontal == 120)
+        #expect(base.fittingScreen(width: 820, maximumContentWidth: 1120, minimumGutter: 24).metrics.spacing.screenHorizontal == 24)
+        #expect(base.fittingScreen(width: 390, maximumContentWidth: 1120) == base)
+    }
+
+    @Test
     func `eight digit hex parses as RRGGBBAA`() {
         let uiColor = UIColor(Color(hex: "#FFFFFFCC"))
         var r: CGFloat = 0

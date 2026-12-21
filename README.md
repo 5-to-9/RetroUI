@@ -14,6 +14,7 @@ in both light and dark appearance. Click any image to open the full-size file.
 |:---:|:---:|:---:|
 | **Settings reference**<br><sub>blue chrome, linen, grouped cards</sub> | <a href="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.light.png" width="360" alt="Settings reference, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/settings-reference-renders.dark.png" width="360" alt="Settings reference, dark appearance"></a> |
 | **Music player reference**<br><sub>dark media treatment</sub> | <a href="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.light.png" width="360" alt="Music player reference, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ReferenceSnapshots/music-player-reference-renders.dark.png" width="360" alt="Music player reference, dark appearance"></a> |
+| **Pinstripe Classic**<br><sub>painted bar, icon well, switches and selection</sub> | <a href="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/pinstripe-controls-320.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/pinstripe-controls-320.light.png" width="320" alt="Pinstripe Classic, light"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/pinstripe-controls-320.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/pinstripe-controls-320.dark.png" width="320" alt="Pinstripe Classic, dark"></a> |
 | **RetroScreen scaffold**<br><sub>chrome, title, back button</sub> | <a href="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.light.png" width="360" alt="RetroScreen scaffold, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ScaffoldSnapshots/retro-screen-renders-chrome-with-title-and-content.dark.png" width="360" alt="RetroScreen scaffold, dark appearance"></a> |
 | **Grouped card**<br><sub>card, borders, separators</sub> | <a href="RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.light.png" width="360" alt="Grouped card with rows, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/GroupedListSnapshots/grouped-card-with-rows-renders.dark.png" width="360" alt="Grouped card with rows, dark appearance"></a> |
 | **Toggle (on)**<br><sub>glossy capsule switch</sub> | <a href="RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.light.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.light.png" width="360" alt="Toggle in its on state, light appearance"></a> | <a href="RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.dark.png"><img src="RetroUI/SnapshotTests/__Snapshots__/ControlSnapshots/toggle-renders-in-its-on-state.dark.png" width="360" alt="Toggle in its on state, dark appearance"></a> |
@@ -120,3 +121,82 @@ declare any new one in `RetroUI/Tuist/Package.swift` and reference it with
 ### iOS 26 Liquid Glass
 
 RetroUI reproduces the pre-iOS 7 aesthetic, so iOS 26 Liquid Glass system chrome must be disabled in every host app. Set `UIDesignRequiresCompatibility` to `true` in the app's Info.plist (the example app already does). There is no runtime API — the opt-out is app-wide and unconditional. See `docs/DESIGN-DECISIONS.md`.
+
+### Full-width scrolling headers
+
+Use the optional `header:` builder on `RetroScreen` for a banner that scrolls
+under the navigation bar. Its container spans the available safe width;
+the body retains the theme’s normal top, horizontal and bottom insets.
+Keep text padding inside the banner and apply its background after expanding.
+For persistent controls, use a safe-area inset instead. Existing content-only
+calls need no changes. See Scaffolds & Layout in the example app.
+
+```swift
+RetroScreen("Directory") {
+    Text("Featured").frame(maxWidth: .infinity).background(.thinMaterial)
+} content: {
+    RetroGroupedSection(title: "People") {
+        RetroListRow(title: "Jane Appleseed")
+    }
+}
+```
+
+### Pinstripe Classic
+
+Use `.retroTheme(.pinstripeClassic)` on a navigation stack for the opt-in
+utility treatment. It keeps SwiftUI navigation and dismiss actions, but
+`RetroScreen` hides the system navigation bar and paints its own safe-area
+inset. This prevents newer system materials from surrounding the buttons.
+For a custom centered title and a single trailing action use `barItems` on
+the screen **before** other view modifiers. Give the action a 44 pt hit
+area and its own accessibility label. Ordinary system toolbar items are not
+visible in this style. Keep `.retinaClassic` (the default) for native toolbars.
+
+```swift
+NavigationStack {
+    RetroScreen("Directory", showsBackButton: false) {
+        RetroGroupedSection(title: "Filters") {
+            Toggle("Favorites", isOn: $favorites).toggleStyle(.retro)
+        }
+    }
+    .barItems {
+        RetroNavigationTitle("Directory")
+    } trailing: {
+        Button(action: edit) {
+            Image(systemName: "pencil").frame(width: 44, height: 44)
+        }
+        .foregroundStyle(.white)
+        .accessibilityLabel("Edit")
+    }
+}
+.retroTheme(.pinstripeClassic)
+```
+
+This variant also supplies adaptive pinstripes and grouped surfaces, colored
+icon wells, wrapping list labels, a padded switch row and blue selected
+segments. Do not double-pad switch rows. Give a two-line `RetroSegment`
+a stable ID and a full `accessibilityLabel` when abbreviating the visible
+text. Allow 44 pt per segment; use a horizontal scroll fallback on narrow
+screens. The generic controls do not interpret dates or know about a host’s
+data. See Scaffolds & Layout and the 320/844 pt light/dark snapshot pairs.
+
+### Insets in resizable windows
+
+Resolve gutters from the **available safe width**, not the physical screen
+or an iPad model. Recompute from the base theme on resize or rotation:
+
+```swift
+var theme = RetroTheme.pinstripeClassic.fittingScreen(
+    width: availableWidth, maximumContentWidth: 1120, minimumGutter: 24
+)
+theme.metrics.spacing.sectionTitleInset = 0
+```
+
+Install this value with `.retroTheme(theme)`. The maximum bounds the inset
+body, not the background or full-width header. Use the resolved
+`theme.metrics.spacing.screenHorizontal` once for header or footer content;
+do not apply it again inside the already inset body. A nil section title
+inset retains the standard small indentation; zero aligns titles with card
+edges. Keep side-safe areas clear of interactive content even when painting
+the navigation material under them. The host owns column count and when to
+stack controls, including at accessibility text sizes.

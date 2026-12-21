@@ -20,16 +20,7 @@ public struct RetroIconWell: View {
 
     public var body: some View {
         RoundedRectangle(cornerRadius: theme.metrics.radius.sm, style: .continuous)
-            .fill(
-                LinearGradient(
-                    colors: [
-                        color.mix(with: .black, by: 0.88),
-                        color.mix(with: .black, by: 0.12),
-                    ],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-            )
+            .fill(theme.iconFace(color))
             .frame(width: theme.metrics.size.iconWell, height: theme.metrics.size.iconWell)
             .overlay {
                 // Classic hard-edged gloss: a metallic light-gray band starting

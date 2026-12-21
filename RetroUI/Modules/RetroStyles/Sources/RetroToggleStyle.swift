@@ -4,7 +4,6 @@ import RetroTheme
 /// The Retina Classic switch: a 79×27 glossy capsule track with a near-full-height
 /// circular thumb. The on state uses the blue gradient; the off state a light
 /// silver. Pressing physically moves the thumb and re-lights the track.
-/// physically moves the thumb and re-lights the track.
 public struct RetroToggleStyle: ToggleStyle {
     @Environment(\.retroTheme) private var theme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -17,6 +16,8 @@ public struct RetroToggleStyle: ToggleStyle {
             Spacer(minLength: 0)
             switchView(configuration)
         }
+        .padding(.horizontal, theme.usesPinstripes ? theme.metrics.spacing.rowHorizontal : 0)
+        .frame(minHeight: theme.usesPinstripes ? theme.metrics.size.groupedRowMinimumHeight : nil)
         .contentShape(Rectangle())
         .onTapGesture {
             configuration.isOn.toggle()
@@ -58,14 +59,14 @@ public struct RetroToggleStyle: ToggleStyle {
             HStack {
                 if configuration.isOn {
                     Text("ON")
-                        .font(theme.typography.font(.controlCaption))
+                        .font(theme.switchCaption)
                         .foregroundStyle(theme.colors.text.inverse)
-                        .padding(.leading, theme.metrics.spacing.sm)
+                        .padding(.leading, theme.usesPinstripes ? theme.metrics.spacing.md : theme.metrics.spacing.sm)
                 }
                 Spacer(minLength: 0)
                 if !configuration.isOn {
                     Text("OFF")
-                        .font(theme.typography.font(.controlCaption))
+                        .font(theme.switchCaption)
                         .foregroundStyle(theme.colors.toggle.offLabel)
                         .padding(.trailing, theme.metrics.spacing.sm)
                 }
