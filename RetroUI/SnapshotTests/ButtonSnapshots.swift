@@ -56,3 +56,16 @@ struct ButtonSnapshots {
         )
     }
 }
+
+extension ButtonSnapshots {
+    @Test
+    func `back gloss stays inside the arrow`() {
+        assertRetroSnapshot(
+            Button("Back") {}
+                .buttonStyle(.retroBack)
+                .padding(12)
+                .frame(width: 132)
+                .background(Color(white: 0.18))
+        )
+    }
+}

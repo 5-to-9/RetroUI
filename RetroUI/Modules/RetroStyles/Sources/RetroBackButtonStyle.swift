@@ -55,8 +55,8 @@ public struct RetroBackButtonStyle: ButtonStyle {
                 RetroBackArrowShape()
                     .stroke(theme.colors.border.controlDark, lineWidth: theme.metrics.border.standard)
             }
-            .clipShape(RetroBackArrowShape())
             .retroGloss(heightFraction: 0.35, opacity: configuration.isPressed ? 0.05 : 0.16)
+            .clipShape(RetroBackArrowShape())
             .contentShape(RetroBackArrowShape())
             .frame(minHeight: theme.usesPinstripes ? theme.metrics.size.minimumHitTarget : nil)
             .contentShape(Rectangle())
