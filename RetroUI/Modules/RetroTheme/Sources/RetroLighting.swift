@@ -23,19 +23,19 @@ public enum RetroFinish: Sendable, CaseIterable {
 
     public var peakOpacity: Double {
         switch self {
-        case .brushedMetal: 0.34
-        case .turnedMetal: 0.48
-        case .gloss: 0.22
-        case .glass: 0.10
+        case .brushedMetal: 0.58
+        case .turnedMetal: 0.86
+        case .gloss: 0.82
+        case .glass: 0.32
         }
     }
 
     public var lightOrigin: CGPoint {
         switch self {
-        case .brushedMetal: CGPoint(x: 0.37, y: 0.32)
+        case .brushedMetal: CGPoint(x: 0.44, y: 0.42)
         case .turnedMetal: CGPoint(x: 0.36, y: 0.32)
-        case .gloss: CGPoint(x: 0.42, y: 0.24)
-        case .glass: CGPoint(x: 0.40, y: 0.21)
+        case .gloss: CGPoint(x: 0.46, y: 0.18)
+        case .glass: CGPoint(x: 0.40, y: 0.32)
         }
     }
 

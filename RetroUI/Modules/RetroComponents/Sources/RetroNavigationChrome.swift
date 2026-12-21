@@ -25,6 +25,7 @@ public struct RetroNavigationChrome: View {
     public var body: some View {
         ZStack {
             theme.navigationGradient
+                .retroReflection(.gloss)
                 GeometryReader { proxy in
                     Rectangle()
                         .fill(.white.opacity(0.12))

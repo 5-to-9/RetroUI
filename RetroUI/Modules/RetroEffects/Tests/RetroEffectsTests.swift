@@ -86,3 +86,15 @@ struct RetroEffectsTests {
     #expect(invalid.center == RetroHighlight(.glass, tilt: .zero).center)
     #expect(invalid.peak < RetroHighlight(.glass, tilt: CGPoint(x: 1, y: 0)).peak)
 }
+
+@Test func `small hand movements sweep the lathe and shift the gloss ridge`() {
+    let a = CGPoint(x: -0.3, y: 0.15)
+    let b = CGPoint(x: 0.3, y: -0.15)
+    let turn = RetroHighlight(.turnedMetal, tilt: b).rotation.degrees - RetroHighlight(.turnedMetal, tilt: a).rotation.degrees
+    #expect(turn > 45)
+    let left = RetroHighlight(.gloss, tilt: a)
+    let right = RetroHighlight(.gloss, tilt: b)
+    #expect(right.center.x - left.center.x > 0.3)
+    #expect(right.center.y < left.center.y)
+    #expect(left.peak > 0.30 && right.peak < 0.53)
+}

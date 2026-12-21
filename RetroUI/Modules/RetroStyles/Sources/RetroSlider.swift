@@ -54,6 +54,7 @@ public struct RetroSlider: View {
                     Capsule()
                         .fill(trackGradient)
                         .frame(height: theme.metrics.size.sliderTrackHeight)
+                        .retroReflection(.brushedMetal, in: Capsule())
                         .retroInnerShadow(
                             radius: 2,
                             y: 1,

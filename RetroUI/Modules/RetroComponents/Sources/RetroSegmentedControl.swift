@@ -115,6 +115,20 @@ public struct RetroSegmentedControl<Selection: Hashable>: View {
                 .accessibilityAddTraits(selected ? [.isSelected] : [])
             }
         }
+        .overlay {
+            // Keep the original opaque backing and leave the text band clear.
+            HStack(spacing: 0) {
+                ForEach(elements) { element in
+                    Color.clear.retroReflection(selection == element.segment.value ? .gloss : .brushedMetal)
+                }
+            }
+            .mask(LinearGradient(stops: [
+                .init(color: .white, location: 0.18), .init(color: .clear, location: 0.36),
+                .init(color: .clear, location: 0.64), .init(color: .white, location: 0.82)
+            ], startPoint: .top, endPoint: .bottom))
+            .accessibilityHidden(true)
+            .allowsHitTesting(false)
+        }
         .clipShape(shape)
         .overlay(shape.strokeBorder(theme.segmentEdge, lineWidth: theme.metrics.border.standard))
     }
@@ -128,6 +142,7 @@ public struct RetroSegmentedControl<Selection: Hashable>: View {
         .background {
             RoundedRectangle(cornerRadius: theme.metrics.radius.sm, style: .continuous)
                 .fill(metalTrack)
+                .retroReflection(.brushedMetal)
         }
         .overlay {
             RoundedRectangle(cornerRadius: theme.metrics.radius.sm, style: .continuous)

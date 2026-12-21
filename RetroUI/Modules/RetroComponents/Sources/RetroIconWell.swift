@@ -61,6 +61,7 @@ public struct RetroIconWell: View {
                 RoundedRectangle(cornerRadius: theme.metrics.radius.sm, style: .continuous)
                     .strokeBorder(theme.colors.metal.bezel, lineWidth: theme.metrics.border.standard)
             }
+            .retroReflection(.gloss)
             .overlay {
                 Image(systemName: systemImage)
                     .font(theme.typography.font(.glyph))

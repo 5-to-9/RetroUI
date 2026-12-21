@@ -1,5 +1,6 @@
 import SwiftUI
 import RetroTheme
+import RetroEffects
 
 /// The Retina Classic switch: a 79×27 glossy capsule track with a near-full-height
 /// circular thumb. The on state uses the blue gradient; the off state a light
@@ -34,6 +35,7 @@ public struct RetroToggleStyle: ToggleStyle {
         ZStack(alignment: configuration.isOn ? .trailing : .leading) {
             Capsule()
                 .fill(trackFill(configuration.isOn))
+                .retroReflection(.gloss)
                 .overlay {
                     Capsule()
                         .strokeBorder(trackStroke(configuration.isOn), lineWidth: theme.metrics.border.standard)
@@ -88,6 +90,7 @@ public struct RetroToggleStyle: ToggleStyle {
                         .strokeBorder(.white.opacity(0.48), lineWidth: theme.metrics.border.standard)
                         .padding(theme.metrics.border.standard)
                 }
+                .retroReflection(.turnedMetal, in: Circle())
                 .retroShadow(theme.shadows.toggleThumb)
         }
         .frame(width: theme.metrics.size.toggleWidth, height: theme.metrics.size.toggleHeight)
